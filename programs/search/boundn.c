@@ -1,5 +1,5 @@
 /* boundn.c: COMPLETE search for NxN add-mult semi-magic squares (N = 5 or 6) with every entry <= M, and their
- * diagonals. Same method as bound5.c / bound5b.c, with N a compile-time constant:
+ * diagonals. Same method as bound5b.c, with N a compile-time constant:
  *   cc -O2 -DN=6 -o bound6 boundn.c        cc -O2 -DN=5 -o boundn5 boundn.c   (cross-check against bound5b)
  * A square has N^2 distinct positive integers; all N rows and N columns have sum S and product P.
  * Products visited: primes <= M/N (each needs N distinct multiples <= M); exponent e with N e <= the N^2 largest

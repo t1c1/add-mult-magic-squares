@@ -6,6 +6,7 @@ import sys, os, json
 sys.path.insert(0, os.path.dirname(__file__))
 import ppd
 src, outdir = sys.argv[1], sys.argv[2]
+os.makedirs(outdir, exist_ok=True)
 n = 6
 allD = [tuple(tuple(map(int, t.split(","))) for t in line.split()) for line in open(src)]
 S = set(allD)

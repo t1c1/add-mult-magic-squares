@@ -10,12 +10,13 @@ Step D: independent direct count of labelled 12-line arrays (mass formula).
 usage: enum_nine.py OUTDIR
 """
 from __future__ import annotations
-import sys, json, itertools, math, time
+import sys, os, json, itertools, math, time
 import numpy as np
 
 N = 5
 V = 9
 OUT = sys.argv[1]
+os.makedirs(OUT, exist_ok=True)
 PAIRS = [(0, 0)] + [(a, b) for a in range(V) for b in range(a + 1, V)]
 PIDX = {p: i for i, p in enumerate(PAIRS)}
 CODE = np.zeros((V, V), dtype=np.int16)

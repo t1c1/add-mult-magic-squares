@@ -6,6 +6,7 @@ import sys, os, json, itertools
 sys.path.insert(0, os.path.dirname(__file__))
 import ppd
 src, outdir = sys.argv[1], sys.argv[2]
+os.makedirs(outdir, exist_ok=True)
 n, nsym = 6, 12
 allD = []
 for line in open(src):
