@@ -8,13 +8,14 @@ usage: enum_diag.py HOWELL_JSON OUTDIR [SYMBOL_MULT]
 SYMBOL_MULT (optional) is unused here (10-symbol case only).
 """
 from __future__ import annotations
-import sys, json, itertools, math, time
+import sys, os, json, itertools, math, time
 import numpy as np
 
 N = 5
 V = 10
 SRC = sys.argv[1]
 OUT = sys.argv[2]
+os.makedirs(OUT, exist_ok=True)
 
 PAIRS = [(a, b) for a in range(V) for b in range(a + 1, V)]
 PIDX = {p: i for i, p in enumerate(PAIRS)}

@@ -7,12 +7,13 @@ Then canonical forms under G = S10 x S5(rows) x S5(cols) x Z2(transpose) and a m
 usage: enum_howell.py OUTDIR
 """
 from __future__ import annotations
-import sys, json, itertools, math, time
+import sys, os, json, itertools, math, time
 import numpy as np
 
 N = 5
 V = 10
 OUT = sys.argv[1]
+os.makedirs(OUT, exist_ok=True)
 
 PAIRS = [(a, b) for a in range(V) for b in range(a + 1, V)]
 PIDX = {p: i for i, p in enumerate(PAIRS)}

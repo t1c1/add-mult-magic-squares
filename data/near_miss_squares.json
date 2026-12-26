@@ -1,5 +1,7 @@
 {
  "description": "Squares of distinct positive integers whose rows, columns and main diagonal have sum S and product P and whose anti-diagonal fails exactly one condition (order 5: 23 of 24 conditions; order 6: 27 of 28). Order 5: all such squares with entries at most 1200. 'published' lists earlier publication where known.",
+ "source": "T. Ciszek, Additive-multiplicative magic squares: a ceiling for parallel classes, pandiagonal squares of order 7, and elliptic squares of order 5 (2026), https://github.com/t1c1/add-mult-magic-squares",
+ "licence": "CC BY 4.0",
  "squares": [
   {
    "id": "5.1",
@@ -141,7 +143,8 @@
     "value": 3520,
     "difference": -11
    },
-   "published": []
+   "published": [],
+   "found_by": "T. Ciszek, December 2026"
   },
   {
    "id": "5.3",
@@ -283,7 +286,8 @@
     "value": 3454,
     "difference": -66
    },
-   "published": []
+   "published": [],
+   "found_by": "T. Ciszek, December 2026"
   },
   {
    "id": "5.4b",
@@ -340,7 +344,8 @@
     "value": 144827488543320,
     "ratio_to_P": "27753/29792"
    },
-   "published": []
+   "published": [],
+   "found_by": "T. Ciszek, December 2026"
   },
   {
    "id": "5.5",
@@ -397,7 +402,8 @@
     "value": 2420,
     "difference": -232
    },
-   "published": []
+   "published": [],
+   "found_by": "T. Ciszek, December 2026"
   },
   {
    "id": "5.6",
@@ -454,7 +460,8 @@
     "value": 28791063280000,
     "ratio_to_P": "2401/2176"
    },
-   "published": []
+   "published": [],
+   "found_by": "T. Ciszek, December 2026"
   },
   {
    "id": "5.7",
@@ -977,7 +984,8 @@
     "value": 1896652800000,
     "ratio_to_P": "16/81"
    },
-   "published": []
+   "published": [],
+   "found_by": "T. Ciszek, December 2026"
   }
  ]
 }

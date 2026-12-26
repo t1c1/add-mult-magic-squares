@@ -25,7 +25,7 @@ a ceiling for parallel classes, pandiagonal squares\\ of order 7, and elliptic s
 \address{Los Angeles, California}
 \thanks{The author studied mathematics and operations research (B.S., Mathematical Decision Sciences) and
 information science (M.S.) at the University of North Carolina at Chapel Hill, and trained as a librarian.}
-\date{26 December 2026}
+\date{26 December 2026 (version 1.1)}
 \subjclass[2020]{Primary 05B15; Secondary 11G05, 05B30, 00A08}
 \keywords{Additive-multiplicative magic squares, pandiagonal magic squares, elliptic curves, torsion points,
 Howell designs}
@@ -56,8 +56,9 @@ It is \emph{pandiagonal} if all the broken diagonals, of both directions, have t
 well.
 In the classical problem the entries are positive integers. Horner constructed the first examples, of orders $9$
 and $8$ \cite{H}; Miquel found one of order $7$ by computer search in 2016, and examples are known for every order
-from $7$ to $22$ \cite{Bo}. There is none of order $3$ or $4$ \cite{Bo,CL}. Orders $5$ and $6$ are open; they are
-Boyer's enigmas 6 and 6a \cite{Bo}.
+from $7$ to $22$ \cite{Bo}. There is none of order $3$ or $4$ \cite{Bo,CL}. Orders $5$ and $6$ are open: they are
+Boyer's enigmas 6 and 6a \cite{Bo}, order $5$ is Problem~2 of \cite{CL}, and the search for both is discussed in
+\cite{W}.
 
 On 24 December 2026 Bellver-Arnau \cite{B} published a construction of \emph{elliptic squares} of order $5$ from
 curves with a rational point of order $5$. It makes $22$ of the $24$ conditions automatic, gives infinitely many
@@ -438,8 +439,8 @@ sum $4259$, and the square of sum $2652$ lies on $E_{-5/84}$, the curve of the s
 the anti-diagonal has the right sum and its product is $\frac{27753}{29792}P$. There the second diagonal is not a
 line of the classes $\cK_1,\cK_2,\cK_3$ of Section~\ref{sec:five}; see Remark~\ref{rem:crookedexamples}.
 
-(iii) \emph{Order $6$.} The same program lists all $10\,321$ semi-magic squares of order $6$ with entries at most
-$225$. None is magic and none meets $27$ of the $28$ conditions; $427$ meet $26$. This range is contained in the
+(iii) \emph{Order $6$.} The same method (\texttt{boundn.c} in the repository) gives all $10\,321$ semi-magic
+squares of order $6$ with entries at most $225$. None is magic and none meets $27$ of the $28$ conditions; $427$ meet $26$. This range is contained in the
 range excluded by Morgenstern (largest entry below $240$, \cite{Bo}), so the bound is not new; the complete list is
 in the data files.
 \end{remark}
@@ -751,5 +752,7 @@ system for polynomial computations}, \url{https://www.singular.uni-kl.de}.
 \emph{J. Combin. Theory Ser. A} 36 (1984), 23--55.
 \bibitem{T} G. Tarry, Le probl\`eme des 36 officiers, \emph{C. R. Assoc. Fran\c{c}. Avanc. Sci.} 1 (1900),
 122--123; 2 (1901), 170--203.
+\bibitem{W} D. Weisenberg, Some thoughts on the search for $5\times5$ and $6\times6$ additive-multiplicative magic
+squares, \emph{Minnesota J. Undergrad. Math.} 8 (2024), no.~1; arXiv:2311.06326.
 \end{thebibliography}
 \end{document}

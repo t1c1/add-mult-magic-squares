@@ -1,4 +1,4 @@
-/* bound5.c: COMPLETE search for 5x5 add-mult semi-magic squares with every entry <= M, and their diagonals.
+/* bound5b.c: COMPLETE search for 5x5 add-mult semi-magic squares with every entry <= M, and their diagonals.
  *
  * A square has 25 distinct positive integers; all 5 rows and 5 columns have sum S and product P. Any prime
  * of P needs five multiples <= M, so primes <= M/5, and its exponent e needs 5e <= the 25 largest valuations
@@ -32,7 +32,6 @@ static int *D, nD;
 static Line *L; static size_t nL, capL;
 static int perms[120][5], npm;
 
-static int cmps(const void *a, const void *b) { const Line *x = a, *y = b; if (x->s != y->s) return x->s < y->s ? -1 : 1; return memcmp(x->v, y->v, sizeof x->v) < 0 ? -1 : 1; }
 static int cmpi(const void *a, const void *b) { return *(const int *)a - *(const int *)b; }
 
 static void divs(int i, u64 d) {                    /* divisors of curP that are <= M */

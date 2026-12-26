@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Additive-multiplicative magic squares: paper, data and programs"
+type: software
+authors:
+  - family-names: Ciszek
+    given-names: Tom
+version: "1.1"
+license:
+  - MIT
+  - CC-BY-4.0
+date-released: "2026-12-26"
+url: "https://github.com/t1c1/add-mult-magic-squares"
+repository-code: "https://github.com/t1c1/add-mult-magic-squares"
+keywords:
+  - magic squares
+  - additive-multiplicative magic squares
+  - pandiagonal magic squares
+  - elliptic curves
+  - Howell designs
+preferred-citation:
+  type: unpublished
+  title: "Additive-multiplicative magic squares: a ceiling for parallel classes, pandiagonal squares of order 7, and elliptic squares of order 5"
+  authors:
+    - family-names: Ciszek
+      given-names: Tom
+  year: 2026
+  month: 12
+  notes: "Version 1.1"
+  url: "https://github.com/t1c1/add-mult-magic-squares"
