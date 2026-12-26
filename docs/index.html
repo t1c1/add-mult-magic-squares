@@ -16,6 +16,11 @@
 <meta property="og:title" content="Additive-multiplicative magic squares">
 <meta property="og:description" content="A pandiagonal additive-multiplicative magic square of order 7 and squares of order 5 that meet 23 of 24 conditions, by Tom Ciszek. Check every line in the browser.">
 <meta property="og:url" content="https://t1c1.github.io/add-mult-magic-squares/">
+<meta property="og:image" content="https://t1c1.github.io/add-mult-magic-squares/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 7 by 7 square of seven-digit integers: a pandiagonal additive-multiplicative magic square.">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root {
   /* layout: one column of text at 66ch; each square sits beside the list of its lines, stacked on a phone */
@@ -212,7 +217,14 @@ function mount(root, cfg) {
   const tools = el("p", "tools"), reset = el("button", "plain", "Reset");
   reset.type = "button";
   reset.addEventListener("click", () => { inputs.forEach((r, i) => r.forEach((x, j) => { x.value = cfg.grid[i][j]; })); update(); });
-  tools.append(reset, el("span", "", "Change any entry to see which lines notice."));
+  const copy = el("button", "plain", "Copy the square");
+  copy.type = "button";
+  copy.addEventListener("click", async () => {                     // tab-separated rows paste into a spreadsheet
+    const text = inputs.map((r) => r.map((x) => x.value.trim()).join("\t")).join("\n");
+    try { await navigator.clipboard.writeText(text); copy.textContent = "Copied"; } catch (e) { copy.textContent = "Copying is blocked here"; }
+    setTimeout(() => { copy.textContent = "Copy the square"; }, 1600);
+  });
+  tools.append(copy, reset, el("span", "", "Change any entry to see which lines notice."));
   scroll.appendChild(table);
   board.append(scroll, ref, tools);
   if (cfg.note) board.appendChild(cfg.note);

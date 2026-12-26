@@ -101,12 +101,12 @@ this square and for the squares of order 5 below. Its source is [`docs/index.htm
 ## Verify
 
 ```sh
-python3 code/verify_all.py     # 92 checks in a few seconds; Python 3.9 or later, standard library only
+python3 code/verify_all.py     # 93 checks in a few seconds; Python 3.9 or later, standard library only
 make controls                  # builds the C and C++ programs, runs small complete searches, compares with data/
 make certificates              # runs Singular again on all 16 certificates and compares the output (half an hour)
 ```
 
-`verify_all.py` prints one line per check and ends with `92 checks, 0 failed`. It reads the tables and the
+`verify_all.py` prints one line per check and ends with `93 checks, 0 failed`. It reads the tables and the
 explicit data straight from `paper/note.tex`, so a misprint in the paper fails a check. It rebuilds every square
 from its parameters, rechecks the two complete lists square by square, and checks that each stored Singular
 certificate belongs to its design and says what the paper says. It does not repeat the two complete searches or
@@ -181,7 +181,7 @@ full responsibility for its content.
 Copyright (c) 2026 Tom Ciszek.
 
 - The programs in `code/` and `programs/` are under the [MIT licence](LICENSE).
-- The paper, the data and the page in `docs/` are under [CC BY 4.0](LICENSE-paper-and-data.md). You may reuse
+- The paper, the data and the page in `docs/` are under [CC BY 4.0](LICENSE-CC-BY-4.0). You may reuse
   them, the squares included, with credit to the author and a link to this repository or to the paper.
 
 The square of order 7, the four new squares of order 5 with 23 of 24 conditions and the square of order 6 with
