@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Additive-multiplicative magic squares</title>
-<meta name="description" content="A pandiagonal additive-multiplicative magic square of order 7 and squares of order 5 that meet 23 of 24 conditions, checked line by line in the browser with exact integers.">
+<meta name="description" content="A pandiagonal additive-multiplicative magic square of order 7 and squares of order 5 that meet 23 of 24 conditions, by Tom Ciszek, checked line by line in the browser with exact integers.">
+<meta name="author" content="Tom Ciszek">
+<link rel="canonical" href="https://t1c1.github.io/add-mult-magic-squares/">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<meta name="citation_title" content="Additive-multiplicative magic squares: a ceiling for parallel classes, pandiagonal squares of order 7, and elliptic squares of order 5">
+<meta name="citation_author" content="Ciszek, Tom">
+<meta name="citation_publication_date" content="2026/12/26">
+<meta name="citation_pdf_url" content="https://t1c1.github.io/add-mult-magic-squares/note.pdf">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Additive-multiplicative magic squares">
+<meta property="og:description" content="A pandiagonal additive-multiplicative magic square of order 7 and squares of order 5 that meet 23 of 24 conditions, by Tom Ciszek. Check every line in the browser.">
+<meta property="og:url" content="https://t1c1.github.io/add-mult-magic-squares/">
 <style>
 :root {
   /* layout: one column of text at 66ch; each square sits beside the list of its lines, stacked on a phone */
@@ -87,14 +98,14 @@ sup { font-size: 0.72em; line-height: 0; }
 <header>
   <h1>Additive-multiplicative magic squares</h1>
   <p>An additive-multiplicative magic square has distinct entries and the same sum and the same product on every row, every column and both diagonals. It is pandiagonal if the broken diagonals have them too. This page checks the squares of the paper in your browser, with exact integers.</p>
-  <p class="byline"><span>Tom Ciszek, 26 December 2026</span><a href="https://github.com/t1c1/add-mult-magic-squares/blob/main/paper/note.pdf">The paper (PDF, 13 pages)</a><a href="https://github.com/t1c1/add-mult-magic-squares">Data and programs</a></p>
+  <p class="byline"><span>Tom Ciszek, 26 December 2026</span><a href="note.pdf">The paper (PDF, 13 pages)</a><a href="https://github.com/t1c1/add-mult-magic-squares">Data and programs</a></p>
 </header>
 
 <section aria-labelledby="h-seven">
   <h2 id="h-seven">A pandiagonal square of order 7</h2>
   <p>The 49 entries are distinct positive integers. A direction has 7 parallel lines, and a square of order 7 has 8 directions. Five of them have one sum and one product on all their lines: the rows, the columns, both diagonals with their broken ones, and the direction <span class="nw">(1, 5)</span>. The paper proves that no square of order 7 with distinct entries has more than five.</p>
   <div class="square" id="seven"></div>
-  <p class="note" id="seven-note">The square is 10285 times <span class="nw">M(U, V, W)</span> for three rational points on the elliptic curve <span class="nw">y<sup>2</sup> &minus; (2399/121) xy + (113400/1331) y</span> <span class="nw">= x<sup>3</sup> + (113400/1331) x<sup>2</sup></span>, which has a rational point of order 7. The construction gives infinitely many such squares. This is the smallest that was found.</p>
+  <p class="note" id="seven-note">The square is 10285 times <span class="nw">M(U, V, W)</span> for three rational points on the elliptic curve <span class="nw">y<sup>2</sup> &minus; (2399/121) xy + (113400/1331) y</span> <span class="nw">= x<sup>3</sup> + (113400/1331) x<sup>2</sup></span>, which has a rational point of order 7. The construction gives infinitely many such squares. This is the smallest that was found. Found by T. Ciszek in December 2026, with the elliptic construction of J. Bellver-Arnau.</p>
 </section>
 
 <section aria-labelledby="h-five">
@@ -116,8 +127,9 @@ sup { font-size: 0.72em; line-height: 0; }
 </section>
 
 <footer>
-  <span>Every number on this page is computed in your browser from the entries shown. Nothing is sent anywhere.</span>
-  <span>Version 1.1. Corrections: <a href="https://github.com/t1c1/add-mult-magic-squares/issues">open an issue</a>.</span>
+  <span>Cite as: T. Ciszek, <i>Additive-multiplicative magic squares: a ceiling for parallel classes, pandiagonal squares of order 7, and elliptic squares of order 5</i>, version 1.1, 26 December 2026, <a href="https://github.com/t1c1/add-mult-magic-squares">github.com/t1c1/add-mult-magic-squares</a>.</span>
+  <span>&copy; 2026 Tom Ciszek. The paper, the data and this page may be reused with credit under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The programs are under the MIT licence.</span>
+  <span>Every number on this page is computed in your browser from the entries shown. Nothing is sent anywhere. Corrections: <a href="https://github.com/t1c1/add-mult-magic-squares/issues">open an issue</a>.</span>
 </footer>
 </main>
 
@@ -134,10 +146,10 @@ const SEVEN = [
 const FIVE = [
   { who: "J. Ticozzelli, December 2026", grid: [[341, 221, 594, 399, 315], [209, 567, 385, 403, 306], [585, 434, 323, 297, 231], [357, 363, 351, 210, 589], [378, 285, 217, 561, 429]] },
   { who: "L. Morgenstern, 2024", grid: [[117, 675, 357, 798, 575], [510, 665, 897, 135, 315], [621, 105, 630, 425, 741], [875, 663, 513, 345, 126], [399, 414, 125, 819, 765]] },
-  { who: "new", grid: [[495, 714, 682, 800, 840], [770, 720, 880, 510, 651], [850, 496, 700, 693, 792], [672, 726, 765, 868, 500], [744, 875, 504, 660, 748]] },
-  { who: "new", grid: [[627, 493, 924, 720, 756], [528, 945, 792, 646, 609], [952, 684, 696, 693, 495], [783, 726, 595, 504, 912], [630, 672, 513, 957, 748]] },
-  { who: "new", grid: [[455, 245, 1007, 605, 340], [209, 935, 500, 637, 371], [980, 689, 385, 323, 275], [425, 475, 539, 212, 1001], [583, 308, 221, 875, 665]] },
-  { who: "new", grid: [[170, 644, 1064, 320, 700], [380, 1024, 500, 161, 833], [920, 140, 392, 646, 800], [448, 665, 782, 875, 128], [980, 425, 160, 896, 437]] }];
+  { who: "T. Ciszek, December 2026", grid: [[495, 714, 682, 800, 840], [770, 720, 880, 510, 651], [850, 496, 700, 693, 792], [672, 726, 765, 868, 500], [744, 875, 504, 660, 748]] },
+  { who: "T. Ciszek, December 2026", grid: [[627, 493, 924, 720, 756], [528, 945, 792, 646, 609], [952, 684, 696, 693, 495], [783, 726, 595, 504, 912], [630, 672, 513, 957, 748]] },
+  { who: "T. Ciszek, December 2026", grid: [[455, 245, 1007, 605, 340], [209, 935, 500, 637, 371], [980, 689, 385, 323, 275], [425, 475, 539, 212, 1001], [583, 308, 221, 875, 665]] },
+  { who: "T. Ciszek, December 2026", grid: [[170, 644, 1064, 320, 700], [380, 1024, 500, 161, 833], [920, 140, 392, 646, 800], [448, 665, 782, 875, 128], [980, 425, 160, 896, 437]] }];
 
 const group = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
 const gcd = (a, b) => { while (b) [a, b] = [b, a % b]; return a < 0n ? -a : a; };

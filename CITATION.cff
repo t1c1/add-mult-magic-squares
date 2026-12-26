@@ -6,6 +6,9 @@ authors:
   - family-names: Ciszek
     given-names: Tom
 version: "1.1"
+license:
+  - MIT
+  - CC-BY-4.0
 date-released: "2026-12-26"
 url: "https://github.com/t1c1/add-mult-magic-squares"
 repository-code: "https://github.com/t1c1/add-mult-magic-squares"

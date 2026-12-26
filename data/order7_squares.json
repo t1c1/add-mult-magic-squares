@@ -1,5 +1,8 @@
 {
  "description": "Pandiagonal additive-multiplicative magic squares of order 7 with distinct positive integer entries. Curve y^2 + (1+d-d^2) x y + (d^2-d^3) y = x^3 + (d^2-d^3) x^2, T = (0,0) of order 7. Cell (i,j), rows and columns numbered from 0: k1 = -2i+j, k2 = 6i-2j, k3 = -4i+j (mod 7); entry = scale * Phi(U + k1 T, V + k2 T, W + k3 T).",
+ "source": "T. Ciszek, Additive-multiplicative magic squares: a ceiling for parallel classes, pandiagonal squares of order 7, and elliptic squares of order 5 (2026), https://github.com/t1c1/add-mult-magic-squares",
+ "licence": "CC BY 4.0",
+ "found_by": "T. Ciszek, December 2026, with the elliptic construction of J. Bellver-Arnau",
  "squares": [
   {
    "max_entry": 1361360,

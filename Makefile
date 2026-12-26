@@ -45,6 +45,7 @@ certificates-fast:
 
 paper:
 	cd paper && tectonic -X compile note.tex
+	cp paper/note.pdf docs/note.pdf
 
 clean:
 	rm -rf $(BUILD)

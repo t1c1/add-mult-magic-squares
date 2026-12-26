@@ -79,6 +79,8 @@ def run():
     with open(os.path.join(ROOT, "paper", "note.tex")) as f:
         tex = f.read()
     flat = re.sub(r"\s+", " ", tex)
+    with open(os.path.join(ROOT, "paper", "note.pdf"), "rb") as f, open(os.path.join(ROOT, "docs", "note.pdf"), "rb") as g:
+        check("Paper: docs/note.pdf, the copy served beside the page, is paper/note.pdf", f.read() == g.read())
 
     # ---- Table 1, Theorem (b) and the remark after it, against data/order7_squares.json
     sq = load("order7_squares.json")["squares"]

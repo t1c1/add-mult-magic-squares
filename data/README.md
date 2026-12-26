@@ -1,6 +1,7 @@
 # Data
 
-All files are JSON. A square is stored as `grid`, a list of rows. Sums and products are plain integers; JSON
+All files are JSON, under CC BY 4.0: reuse with credit. The four files of squares name their `source` and
+`licence`, and `found_by` marks the squares that are new here. A square is stored as `grid`, a list of rows. Sums and products are plain integers; JSON
 readers that keep integers exact (Python, for instance) read them without loss. `python3 code/verify_all.py`
 rechecks every file in this folder.
 
@@ -40,6 +41,7 @@ Each entry of `squares`:
 | `passes`, `of` | conditions met, of 24 or 28 |
 | `failing` | the one condition that the anti-diagonal fails: `kind` is `sum` or `product`, with its `value` and the `difference` from `S` or the `ratio_to_P` |
 | `published` | earlier publication of the same square, where one is known, with source, name and date; empty for the squares that are new here |
+| `found_by` | on the squares that are new here: who found them and when |
 
 ### `semimagic_order5_max1200.json` and `semimagic_order6_max225.json`
 

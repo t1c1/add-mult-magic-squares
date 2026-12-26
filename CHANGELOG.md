@@ -9,7 +9,7 @@ Paper
 - No statement, table or number of version 1.0 changes.
 
 Checks
-- `code/verify_all.py` grows from 66 to 91 checks and is split into one module per section of the paper.
+- `code/verify_all.py` grows from 66 to 92 checks and is split into one module per section of the paper.
 - New: the tables and the explicit data are read from `paper/note.tex` and compared with the data files, so a
   misprint in the paper fails a check.
 - New: every stored Singular certificate is tied to its design and to the statement of the paper.
@@ -30,7 +30,11 @@ Programs
 
 Documentation
 - New `data/README.md`, `programs/README.md`, `CITATION.cff`, and `docs/index.html`, a page that checks the
-  squares in the browser.
+  squares in the browser, served at https://t1c1.github.io/add-mult-magic-squares/.
+
+Licence and credit
+- The programs are under the MIT licence; the paper, the data and the page are under CC BY 4.0.
+- The data files name their source, and `found_by` marks the squares that are new here.
 
 ## Version 1.0, 26 December 2026
 

@@ -16,6 +16,8 @@ This repository holds the paper
 with every square, the complete search lists, the certificates, the programs, and a script that checks all of
 them in exact arithmetic. The paper does not solve either enigma.
 
+The squares can be checked in the browser at **<https://t1c1.github.io/add-mult-magic-squares/>**.
+
 ## A pandiagonal square of order 7
 
 ```text
@@ -55,8 +57,8 @@ assert {sum(l) for l in lines} == {5891219} and len({prod(l) for l in lines}) ==
 print(len(lines), "lines, sum", sum(lines[0]), "product", prod(lines[0]))
 ```
 
-The page [`docs/index.html`](docs/index.html) does the same check in the browser, line by line, for this square
-and for the squares of order 5 below.
+The page <https://t1c1.github.io/add-mult-magic-squares/> does the same check in the browser, line by line, for
+this square and for the squares of order 5 below. Its source is [`docs/index.html`](docs/index.html).
 
 ## Results
 
@@ -99,12 +101,12 @@ and for the squares of order 5 below.
 ## Verify
 
 ```sh
-python3 code/verify_all.py     # 91 checks in a few seconds; Python 3.9 or later, standard library only
+python3 code/verify_all.py     # 92 checks in a few seconds; Python 3.9 or later, standard library only
 make controls                  # builds the C and C++ programs, runs small complete searches, compares with data/
 make certificates              # runs Singular again on all 16 certificates and compares the output (half an hour)
 ```
 
-`verify_all.py` prints one line per check and ends with `91 checks, 0 failed`. It reads the tables and the
+`verify_all.py` prints one line per check and ends with `92 checks, 0 failed`. It reads the tables and the
 explicit data straight from `paper/note.tex`, so a misprint in the paper fails a check. It rebuilds every square
 from its parameters, rechecks the two complete lists square by square, and checks that each stored Singular
 certificate belongs to its design and says what the paper says. It does not repeat the two complete searches or
@@ -120,7 +122,7 @@ The same checks run on every change to this repository; see the badge above.
 | [`code/`](code) | `verify_all.py` with one module per section of the paper, `run_controls.py`, `rerun_certificates.py`; curve arithmetic over Q and over Q(sqrt 8065, sqrt 1185) |
 | [`data/`](data) | the squares, the two complete lists, the pair designs and the Singular certificates; described in [`data/README.md`](data/README.md) |
 | [`programs/`](programs) | the programs that produced the data: complete searches, design enumeration, the search for squares of order 7; described in [`programs/README.md`](programs/README.md) |
-| [`docs/index.html`](docs/index.html) | the squares with a line-by-line check in the browser |
+| [`docs/`](docs) | the page <https://t1c1.github.io/add-mult-magic-squares/>: the squares with a line-by-line check in the browser, and a copy of the paper |
 | [`CHANGELOG.md`](CHANGELOG.md) | versions of the paper and of the repository |
 
 ## Reproduce the searches
@@ -173,6 +175,18 @@ full responsibility for its content.
   url    = {https://github.com/t1c1/add-mult-magic-squares}
 }
 ```
+
+## Licence and credit
+
+Copyright (c) 2026 Tom Ciszek.
+
+- The programs in `code/` and `programs/` are under the [MIT licence](LICENSE).
+- The paper, the data and the page in `docs/` are under [CC BY 4.0](LICENSE-paper-and-data.md). You may reuse
+  them, the squares included, with credit to the author and a link to this repository or to the paper.
+
+The square of order 7, the four new squares of order 5 with 23 of 24 conditions and the square of order 6 with
+27 of 28 (the entries marked `found_by` in `data/near_miss_squares.json`) were found by T. Ciszek in December
+2026. The other squares in the data files carry the names of their authors.
 
 ## Corrections
 
