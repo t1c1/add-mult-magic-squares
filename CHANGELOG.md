@@ -1,5 +1,12 @@
 # Changes
 
+## Since version 1.1
+
+- The page has a picture for shared links (`docs/card.png`, drawn from `docs/card.html`) and a button that copies
+  a square as tab-separated rows.
+- A check ties the squares on the page and on the card to the tables of the paper: 93 checks.
+- `LICENSE-CC-BY-4.0` holds the full text of the licence for the paper, the data and the page.
+
 ## Version 1.1, 26 December 2026
 
 Paper

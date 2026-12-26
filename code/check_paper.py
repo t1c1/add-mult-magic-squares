@@ -101,6 +101,16 @@ def run():
           and [number(m.group(k)) for k in (3, 4, 5)] == [E.a1, E.a3, E.a2]
           and all("(%s, %s)" % point(pts[k]) == sq[0][k] for k in "UVW")
           and [(int(number(a)), b) for a, b in nxt] == [(s["max_entry"], s["d"]) for s in sq[1:4]])
+    with open(os.path.join(ROOT, "docs", "index.html")) as f:
+        page = f.read()
+    with open(os.path.join(ROOT, "docs", "card.html")) as f:
+        card = [int(v) for v in re.findall(r"<td>(\d+)</td>", f.read())]
+    arrays = lambda text: [[[int(v) for v in row.split(",")] for row in re.findall(r"\[([\d, ]+)\]", block)]
+                           for block in re.findall(r"\[\s*((?:\[[\d, ]+\],?\s*)+)\]", text)]
+    seven = arrays(page.split("const SEVEN =")[1].split("const FIVE =")[0])
+    five = arrays(page.split("const FIVE =")[1].split("const group =")[0])
+    check("Paper: the squares on the page docs/index.html and on its share card are Table 1 and the six squares "
+          "of Table 3", seven == [grid] and five == TABLE3 and card == [x for row in grid for x in row])
     bad = tex.replace("746640", "746641", 1)
     check("Paper: control, Table 1 with one digit changed is rejected", table1(bad)[0] != sq[0]["grid"])
 
