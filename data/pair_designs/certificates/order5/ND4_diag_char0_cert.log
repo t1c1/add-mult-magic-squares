@@ -1,0 +1,56 @@
+IDEAL dim=3 mult=4
+HILB
+(-2t12+18t11-66t10+119t9-79t8-88t7+228t6-190t5+56t4+14t3-10t2-t+1) / (1-t)^9
+(-2t6+6t5-11t3+5t2+5t+1) / (1-t)^3
+// dimension (proj.)  = 2
+// degree (proj.)   = 4
+NCOMP 10
+COMP 1 dim=3 mult=1 trivial=1 degenerate_reasons=51 first: T1 x0-x2 x0-x3 x0-x5 x0-x6
+COMP 2 dim=3 mult=1 trivial=1 degenerate_reasons=51 first: T0 x0-x3 x0-x5 x0-x6 x0-x7
+COMP 3 dim=3 mult=1 trivial=1 degenerate_reasons=51 first: T2 x0-x1 x0-x2 x0-x4 x0-x6
+COMP 4 dim=3 mult=1 trivial=1 degenerate_reasons=51 first: T3 x0-x1 x0-x2 x0-x4 x0-x5
+COMP 5 dim=2 mult=1 trivial=1 degenerate_reasons=129 first: T5 x0-x1 x0-x2 x0-x3 x0-x4
+COMP 6 dim=1 mult=1 trivial=0 degenerate_reasons=39 first: x0-x1 x0-x5 x1-x5 x2-x4
+GENS
+P[1]=11*x7-x8
+P[2]=11*x6-x8
+P[3]=11*x5+9*x8
+P[4]=x4-x8
+P[5]=11*x3-x8
+P[6]=x2-x8
+P[7]=11*x1+9*x8
+P[8]=11*x0+9*x8
+COMP 7 dim=1 mult=1 trivial=0 degenerate_reasons=39 first: x0-x3 x0-x8 x1-x2 x1-x4
+GENS
+P[1]=9*x7+11*x8
+P[2]=9*x6+11*x8
+P[3]=9*x5+11*x8
+P[4]=9*x4+x8
+P[5]=x3-x8
+P[6]=9*x2+x8
+P[7]=9*x1+x8
+P[8]=x0-x8
+COMP 8 dim=1 mult=2 trivial=0 degenerate_reasons=4 first: x0-x8 x1-x4 x2-x6 [x0-x8,-x2+x6]
+GENS
+P[1]=2*x6+x7+2*x8
+P[2]=x5+x7+3*x8
+P[3]=2*x4-3*x7-4*x8
+P[4]=x3+2*x7+2*x8
+P[5]=2*x2+x7+2*x8
+P[6]=2*x1-3*x7-4*x8
+P[7]=x0-x8
+P[8]=x7^2-2*x7*x8-4*x8^2
+COMP 9 dim=1 mult=2 trivial=0 degenerate_reasons=4 first: x0-x5 x2-x6 x3-x7 [x0-x5,x2-x6]
+GENS
+P[1]=5*x6+x7-x8
+P[2]=5*x5+2*x7+3*x8
+P[3]=5*x4-6*x7-4*x8
+P[4]=x3-x7
+P[5]=5*x2+x7-x8
+P[6]=5*x1+8*x7+2*x8
+P[7]=5*x0+2*x7+3*x8
+P[8]=11*x7^2+13*x7*x8+x8^2
+COMP 10 dim=2 mult=1 trivial=1 degenerate_reasons=129 first: T4 x0-x1 x0-x3 x0-x4 x0-x6
+NEGCTRL rad_con(x0,I)=0 (must be 0); I in (x0-x1,x2-x3)? remainder size=12 (must be > 0)
+CERT I_in_every_component=1 intersection_in_radical=1 gens_of_intersection=29
+DONE

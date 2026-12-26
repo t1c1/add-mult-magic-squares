@@ -1,0 +1,100 @@
+IDEAL dim=4 mult=2
+HILB
+(t12-3t11-4t10+19t9+17t8-146t7+254t6-202t5+61t4+13t3-10t2-t+1) / (1-t)^10
+(t6+3t5-t4-12t3+5t2+5t+1) / (1-t)^4
+// dimension (proj.)  = 3
+// degree (proj.)   = 2
+NCOMP 14
+COMP 1 dim=2 mult=1 trivial=0 degenerate_reasons=18 first: x0-x8 x1-x4 x2-x6 x2-x9
+GENS
+P[1]=x7-11*x9
+P[2]=x6-x9
+P[3]=x5+x8-2*x9
+P[4]=x4+9*x9
+P[5]=x3+x8-2*x9
+P[6]=x2-x9
+P[7]=x1+9*x9
+P[8]=x0-x8
+COMP 2 dim=2 mult=1 trivial=0 degenerate_reasons=64 first: x0-x3 x0-x7 x1-x4 x1-x6
+GENS
+P[1]=3*x7+3*x8+4*x9
+P[2]=x6-x9
+P[3]=x5-x8
+P[4]=x4-x9
+P[5]=3*x3+3*x8+4*x9
+P[6]=x2-x8
+P[7]=x1-x9
+P[8]=3*x0+3*x8+4*x9
+COMP 3 dim=2 mult=2 trivial=0 degenerate_reasons=2 first: x1-x4 x6-x9
+GENS
+P[1]=x6-x9
+P[2]=x5-2*x7+x8
+P[3]=x4+3*x7+x9
+P[4]=x2-x7
+P[5]=x1+3*x7+x9
+P[6]=x0+x3-2*x7
+P[7]=x7*x8-x3*x9+2*x7*x9+2*x8*x9+x9^2
+P[8]=x7^2+3*x7*x9+x9^2
+P[9]=x3*x7+x3*x9+3*x7*x9-x8*x9+x9^2
+P[10]=x3^2-x3*x8-x8^2+4*x3*x9-7*x8*x9-x9^2
+COMP 4 dim=2 mult=1 trivial=0 degenerate_reasons=64 first: x0-x3 x0-x5 x0-x8 x1-x4
+GENS
+P[1]=3*x7+4*x8+3*x9
+P[2]=x6-x9
+P[3]=x5-x8
+P[4]=3*x4+4*x8+3*x9
+P[5]=x3-x8
+P[6]=x2-x9
+P[7]=3*x1+4*x8+3*x9
+P[8]=x0-x8
+COMP 5 dim=2 mult=1 trivial=0 degenerate_reasons=18 first: x0-x5 x1-x4 x1-x7 x3-x8
+GENS
+P[1]=9*x7+x9
+P[2]=x6-x9
+P[3]=9*x5+9*x8+2*x9
+P[4]=9*x4+x9
+P[5]=x3-x8
+P[6]=9*x2+11*x9
+P[7]=9*x1+x9
+P[8]=9*x0+9*x8+2*x9
+COMP 6 dim=3 mult=1 trivial=1 degenerate_reasons=65 first: T2 x1-x2 x1-x4 x1-x6 x1-x9
+COMP 7 dim=3 mult=1 trivial=1 degenerate_reasons=65 first: T4 x0-x1 x0-x3 x0-x4 x0-x7
+COMP 8 dim=4 mult=1 trivial=1 degenerate_reasons=22 first: T0 x1-x2 x1-x4 x1-x6 x1-x7
+COMP 9 dim=3 mult=1 trivial=1 degenerate_reasons=65 first: T3 x0-x2 x0-x3 x0-x5 x0-x8
+COMP 10 dim=2 mult=1 trivial=0 degenerate_reasons=18 first: x0-x3 x1-x6 x2-x5 x2-x8
+GENS
+P[1]=x7-11*x8
+P[2]=x6-2*x8+x9
+P[3]=x5-x8
+P[4]=x4-x9
+P[5]=x3+9*x8
+P[6]=x2-x8
+P[7]=x1-2*x8+x9
+P[8]=x0+9*x8
+COMP 11 dim=2 mult=2 trivial=0 degenerate_reasons=2 first: x0-x3 x5-x8
+GENS
+P[1]=x6-2*x7+x9
+P[2]=x5-x8
+P[3]=x3+3*x7+x8
+P[4]=x2-x7
+P[5]=x1+x4-2*x7
+P[6]=x0+3*x7+x8
+P[7]=x4*x8+x8^2+x7*x9+2*x8*x9
+P[8]=x7^2+3*x7*x8+x8^2
+P[9]=x4*x7+x7*x8-x7*x9-x8*x9
+P[10]=x4^2-x8^2+x4*x9-2*x7*x9-3*x8*x9-x9^2
+COMP 12 dim=4 mult=1 trivial=1 degenerate_reasons=22 first: T1 x0-x2 x0-x3 x0-x5 x0-x7
+COMP 13 dim=3 mult=1 trivial=1 degenerate_reasons=65 first: T5 x0-x1 x0-x3 x0-x4 x0-x5
+COMP 14 dim=2 mult=1 trivial=0 degenerate_reasons=18 first: x0-x3 x0-x7 x1-x9 x3-x7
+GENS
+P[1]=9*x7+x8
+P[2]=9*x6+2*x8+9*x9
+P[3]=x5-x8
+P[4]=9*x4+2*x8+9*x9
+P[5]=9*x3+x8
+P[6]=9*x2+11*x8
+P[7]=x1-x9
+P[8]=9*x0+x8
+NEGCTRL rad_con(x0,I)=0 (must be 0); I in (x0-x1,x2-x3)? remainder size=12 (must be > 0)
+CERT I_in_every_component=1 intersection_in_radical=1 gens_of_intersection=38
+DONE

@@ -1,0 +1,43 @@
+LIB "primdec.lib";
+option(redSB);
+ring R = 0,(x0,x1,x2,x3,x4,x5,x6,x7,x8),dp;
+ideal I = (x3*x5+x6*x7+x0*x8+x0*x1+x2*x4)-(x0*x0+x1*x2+x3*x4+x5*x6+x7*x8),
+  (x1*x8+x0*x4+x2*x5+x3*x7+x0*x6)-(x0*x0+x1*x2+x3*x4+x5*x6+x7*x8),
+  (x2*x7+x0*x3+x1*x6+x4*x8+x0*x5)-(x0*x0+x1*x2+x3*x4+x5*x6+x7*x8),
+  (x4*x6+x5*x8+x0*x7+x0*x2+x1*x3)-(x0*x0+x1*x2+x3*x4+x5*x6+x7*x8),
+  (x0*x0+x3*x5+x1*x8+x2*x7+x4*x6)-(x0*x0+x1*x2+x3*x4+x5*x6+x7*x8),
+  (x1*x2+x6*x7+x0*x4+x0*x3+x5*x8)-(x0*x0+x1*x2+x3*x4+x5*x6+x7*x8),
+  (x3*x4+x0*x8+x2*x5+x1*x6+x0*x7)-(x0*x0+x1*x2+x3*x4+x5*x6+x7*x8),
+  (x5*x6+x0*x1+x3*x7+x4*x8+x0*x2)-(x0*x0+x1*x2+x3*x4+x5*x6+x7*x8),
+  (x7*x8+x2*x4+x0*x6+x0*x5+x1*x3)-(x0*x0+x1*x2+x3*x4+x5*x6+x7*x8),
+  (x0*x0+x6*x7+x2*x5+x4*x8+x1*x3)-(x0*x0+x1*x2+x3*x4+x5*x6+x7*x8),
+  (x7*x8+x0*x1+x2*x5+x0*x3+x4*x6)-(x0*x0+x1*x2+x3*x4+x5*x6+x7*x8),
+  x0+x0+x1+x2+x3+x4+x5+x6+x7+x8;
+ideal G = std(I);
+"IDEAL dim=" + string(dim(G)) + " mult=" + string(mult(G));
+"HILB"; hilb(G);
+ideal T0 = x0-x2,x0-x3,x0-x6,x0-x8,x0+x0+x1+x2+x3+x4+x5+x6+x7+x8; T0 = std(T0);  // trivial: support (1, 4, 5, 7)
+ideal T1 = x0-x1,x0-x4,x0-x5,x0-x7,x0+x0+x1+x2+x3+x4+x5+x6+x7+x8; T1 = std(T1);  // trivial: support (2, 3, 6, 8)
+ideal BAD = x0-x1,x0-x2,x0-x3,x0-x4,x0-x5,x0-x6,x0-x7,x0-x8,x1-x2,x1-x3,x1-x4,x1-x5,x1-x6,x1-x7,x1-x8,x2-x3,x2-x4,x2-x5,x2-x6,x2-x7,x2-x8,x3-x4,x3-x5,x3-x6,x3-x7,x3-x8,x4-x5,x4-x6,x4-x7,x4-x8,x5-x6,x5-x7,x5-x8,x6-x7,x6-x8,x7-x8;
+ideal DJ1 = x0-x1,x0-x2,x0-x3,x0-x4,x0-x5,x0-x6,x0-x7,x0-x8,x0-x3,x0-x5,x0-x6,x0-x7,x0-x2,x0-x4,x0-x1,x0-x8,x0-x2,x0-x5,x0-x3,x0-x7,x0-x2,x0-x7,x0-x1,x0-x6,x0-x4,x0-x8,x0-x4,x0-x6,x0-x5,x0-x8,x0-x1,x0-x3,x1-x3,x1-x4,x1-x5,x1-x6,x1-x7,x1-x8,x1-x3,x1-x5,x1-x6,x1-x7,x1-x0,x1-x8,x1-x0,x1-x4,x1-x3,x1-x7,x1-x0,x1-x6,x1-x0,x1-x3,x1-x4,x1-x8,x1-x0,x1-x5,x1-x4,x1-x6,x1-x5,x1-x8,x1-x0,x1-x7,x3-x5,x3-x6,x3-x7,x3-x8,x3-x6,x3-x7,x3-x0,x3-x8,x3-x0,x3-x1,x3-x1,x3-x8,x3-x2,x3-x5,x3-x0,x3-x6,x3-x2,x3-x7,x3-x1,x3-x6,x3-x0,x3-x5,x3-x5,x3-x8,x3-x0,x3-x7,x3-x0,x3-x2,x5-x7,x5-x8,x5-x0,x5-x8,x5-x0,x5-x1,x5-x2,x5-x4,x5-x1,x5-x8,x5-x0,x5-x4,x5-x3,x5-x7,x5-x2,x5-x7,x5-x0,x5-x3,x5-x4,x5-x8,x5-x0,x5-x7,x5-x0,x5-x2,x5-x1,x5-x3,x7-x3,x7-x5,x7-x0,x7-x1,x7-x2,x7-x4,x7-x0,x7-x4,x7-x2,x7-x5,x7-x0,x7-x6,x7-x0,x7-x3,x7-x1,x7-x6,x7-x0,x7-x5,x7-x4,x7-x6,x7-x0,x7-x2,x7-x1,x7-x3,x3-x6,x3-x7,x3-x0,x3-x8,x3-x0,x3-x1,x3-x2,x3-x4,x3-x1,x3-x8,x3-x0,x3-x4,x3-x0,x3-x6,x3-x2,x3-x7,x3-x1,x3-x6,x3-x4,x3-x8,x3-x4,x3-x6,x3-x0,x3-x7,x3-x0,x3-x2,x6-x0,x6-x8,x6-x0,x6-x1,x6-x2,x6-x4,x6-x1,x6-x8,x6-x0,x6-x4,x6-x2,x6-x5,x6-x0,x6-x3,x6-x4,x6-x8,x6-x0,x6-x5,x6-x5,x6-x8,x6-x0,x6-x2,x6-x1,x6-x3,x0-x2,x0-x4,x0-x2,x0-x5,x0-x3,x0-x7,x0-x2,x0-x7,x0-x1,x0-x6,x0-x4,x0-x6,x0-x1,x0-x3,x0-x2,x0-x4,x0-x2,x0-x5,x0-x3,x0-x7,x0-x2,x0-x7,x0-x4,x0-x8,x0-x4,x0-x6,x0-x5,x0-x8,x2-x1,x2-x8,x2-x3,x2-x7,x2-x0,x2-x6,x2-x0,x2-x3,x2-x1,x2-x6,x2-x0,x2-x5,x2-x5,x2-x8,x2-x0,x2-x7,x2-x1,x2-x3,x1-x0,x1-x4,x1-x2,x1-x5,x1-x3,x1-x7,x1-x0,x1-x6,x1-x2,x1-x7,x1-x0,x1-x3,x1-x0,x1-x5,x1-x4,x1-x6,x1-x0,x1-x7,x1-x0,x1-x2,x0-x2,x0-x5,x0-x3,x0-x7,x0-x2,x0-x7,x0-x1,x0-x6,x0-x5,x0-x8,x0-x1,x0-x3,x2-x3,x2-x7,x2-x0,x2-x6,x2-x0,x2-x3,x2-x1,x2-x6,x2-x4,x2-x8,x2-x4,x2-x6,x2-x0,x2-x7,x2-x1,x2-x3,x3-x0,x3-x6,x3-x1,x3-x6,x3-x4,x3-x8,x3-x0,x3-x5,x3-x4,x3-x6,x3-x5,x3-x8,x3-x0,x3-x2,x0-x2,x0-x7,x0-x4,x0-x8,x0-x5,x0-x8,x0-x1,x0-x3,x2-x0,x2-x3,x2-x1,x2-x6,x2-x4,x2-x8,x2-x0,x2-x5,x2-x4,x2-x6,x2-x5,x2-x8,x2-x1,x2-x3,x0-x1,x0-x6,x0-x4,x0-x8,x0-x4,x0-x6,x0-x5,x0-x8,x1-x4,x1-x8,x1-x0,x1-x5,x1-x5,x1-x8,x1-x0,x1-x7,x1-x0,x1-x2,x4-x0,x4-x5,x4-x0,x4-x7,x4-x0,x4-x2,x4-x1,x4-x3,x0-x4,x0-x6,x0-x1,x0-x3,x4-x5,x4-x8,x4-x0,x4-x7,x4-x0,x4-x2,x4-x1,x4-x3,x5-x0,x5-x7,x5-x0,x5-x2,x5-x1,x5-x3,x0-x1,x0-x3,x0-x1,x0-x3;
+ideal DJ2 = x0-x2,x0-x1,x0-x4,x0-x3,x0-x6,x0-x5,x0-x8,x0-x7,x0-x5,x0-x3,x0-x7,x0-x6,x0-x4,x0-x2,x0-x8,x0-x1,x0-x5,x0-x2,x0-x7,x0-x3,x0-x7,x0-x2,x0-x6,x0-x1,x0-x8,x0-x4,x0-x6,x0-x4,x0-x8,x0-x5,x0-x3,x0-x1,x2-x4,x2-x3,x2-x6,x2-x5,x2-x8,x2-x7,x2-x5,x2-x3,x2-x7,x2-x6,x2-x8,x2-x0,x2-x4,x2-x0,x2-x7,x2-x3,x2-x6,x2-x0,x2-x3,x2-x0,x2-x8,x2-x4,x2-x5,x2-x0,x2-x6,x2-x4,x2-x8,x2-x5,x2-x7,x2-x0,x4-x6,x4-x5,x4-x8,x4-x7,x4-x7,x4-x6,x4-x8,x4-x0,x4-x1,x4-x0,x4-x8,x4-x1,x4-x5,x4-x2,x4-x6,x4-x0,x4-x7,x4-x2,x4-x6,x4-x1,x4-x5,x4-x0,x4-x8,x4-x5,x4-x7,x4-x0,x4-x2,x4-x0,x6-x8,x6-x7,x6-x8,x6-x0,x6-x1,x6-x0,x6-x4,x6-x2,x6-x8,x6-x1,x6-x4,x6-x0,x6-x7,x6-x3,x6-x7,x6-x2,x6-x3,x6-x0,x6-x8,x6-x4,x6-x7,x6-x0,x6-x2,x6-x0,x6-x3,x6-x1,x8-x5,x8-x3,x8-x1,x8-x0,x8-x4,x8-x2,x8-x4,x8-x0,x8-x5,x8-x2,x8-x6,x8-x0,x8-x3,x8-x0,x8-x6,x8-x1,x8-x5,x8-x0,x8-x6,x8-x4,x8-x2,x8-x0,x8-x3,x8-x1,x5-x7,x5-x6,x5-x8,x5-x0,x5-x1,x5-x0,x5-x4,x5-x2,x5-x8,x5-x1,x5-x4,x5-x0,x5-x6,x5-x0,x5-x7,x5-x2,x5-x6,x5-x1,x5-x8,x5-x4,x5-x6,x5-x4,x5-x7,x5-x0,x5-x2,x5-x0,x7-x8,x7-x0,x7-x1,x7-x0,x7-x4,x7-x2,x7-x8,x7-x1,x7-x4,x7-x0,x7-x5,x7-x2,x7-x3,x7-x0,x7-x8,x7-x4,x7-x5,x7-x0,x7-x8,x7-x5,x7-x2,x7-x0,x7-x3,x7-x1,x8-x4,x8-x2,x8-x5,x8-x2,x8-x7,x8-x3,x8-x7,x8-x2,x8-x6,x8-x1,x8-x6,x8-x4,x8-x3,x8-x1,x1-x4,x1-x2,x1-x5,x1-x2,x1-x7,x1-x3,x1-x7,x1-x2,x1-x8,x1-x4,x1-x6,x1-x4,x1-x8,x1-x5,x4-x8,x4-x1,x4-x7,x4-x3,x4-x6,x4-x0,x4-x3,x4-x0,x4-x6,x4-x1,x4-x5,x4-x0,x4-x8,x4-x5,x4-x7,x4-x0,x4-x3,x4-x1,x8-x4,x8-x0,x8-x5,x8-x2,x8-x7,x8-x3,x8-x6,x8-x0,x8-x7,x8-x2,x8-x3,x8-x0,x8-x5,x8-x0,x8-x6,x8-x4,x8-x7,x8-x0,x8-x2,x8-x0,x4-x5,x4-x2,x4-x7,x4-x3,x4-x7,x4-x2,x4-x6,x4-x1,x4-x8,x4-x5,x4-x3,x4-x1,x5-x7,x5-x3,x5-x6,x5-x0,x5-x3,x5-x0,x5-x6,x5-x1,x5-x8,x5-x4,x5-x6,x5-x4,x5-x7,x5-x0,x5-x3,x5-x1,x7-x6,x7-x0,x7-x6,x7-x1,x7-x8,x7-x4,x7-x5,x7-x0,x7-x6,x7-x4,x7-x8,x7-x5,x7-x2,x7-x0,x6-x7,x6-x2,x6-x8,x6-x4,x6-x8,x6-x5,x6-x3,x6-x1,x7-x3,x7-x0,x7-x6,x7-x1,x7-x8,x7-x4,x7-x5,x7-x0,x7-x6,x7-x4,x7-x8,x7-x5,x7-x3,x7-x1,x3-x6,x3-x1,x3-x8,x3-x4,x3-x6,x3-x4,x3-x8,x3-x5,x6-x8,x6-x4,x6-x5,x6-x0,x6-x8,x6-x5,x6-x7,x6-x0,x6-x2,x6-x0,x8-x5,x8-x0,x8-x7,x8-x0,x8-x2,x8-x0,x8-x3,x8-x1,x5-x6,x5-x4,x5-x3,x5-x1,x6-x8,x6-x5,x6-x7,x6-x0,x6-x2,x6-x0,x6-x3,x6-x1,x8-x7,x8-x0,x8-x2,x8-x0,x8-x3,x8-x1,x7-x3,x7-x1,x2-x3,x2-x1;
+list L = minAssGTZ(I);
+"NCOMP " + string(size(L));
+int i; int j; int triv; int dgn; ideal P; string why;
+for (i = 1; i <= size(L); i++) {
+  P = std(L[i]); triv = 0; dgn = 0; why = "";
+  if (size(reduce(T0, P)) == 0) { triv = 1; why = why + " T0"; }
+  if (size(reduce(T1, P)) == 0) { triv = 1; why = why + " T1"; }
+  for (j = 1; j <= ncols(BAD); j++) { if (reduce(BAD[j], P) == 0) { dgn = dgn + 1; if (dgn <= 4) { why = why + " " + string(BAD[j]); } } }
+  for (j = 1; j <= ncols(DJ1); j++) { if (reduce(DJ1[j], P) == 0 and reduce(DJ2[j], P) == 0) { dgn = dgn + 1; if (dgn <= 4) { why = why + " [" + string(DJ1[j]) + "," + string(DJ2[j]) + "]"; } } }
+  "COMP " + string(i) + " dim=" + string(dim(P)) + " mult=" + string(mult(P)) + " trivial=" + string(triv) + " degenerate_reasons=" + string(dgn) + " first:" + why;
+  if (triv == 0) { "GENS"; P; }
+}
+LIB "polylib.lib";
+ideal J = L[1]; for (i = 2; i <= size(L); i++) { J = intersect(J, L[i]); }
+int okin = 1; for (i = 1; i <= size(L); i++) { if (size(reduce(I, std(L[i]))) != 0) { okin = 0; } }
+int okrad = 1; for (i = 1; i <= ncols(J); i++) { if (rad_con(J[i], I) != 1) { okrad = 0; } }
+"NEGCTRL rad_con(x0,I)=" + string(rad_con(x0, I)) + " (must be 0); I in (x0-x1,x2-x3)? remainder size=" + string(size(reduce(I, std(ideal(x0-x1,x2-x3))))) + " (must be > 0)";
+"CERT I_in_every_component=" + string(okin) + " intersection_in_radical=" + string(okrad) + " gens_of_intersection=" + string(ncols(J));
+"DONE";
+quit;

@@ -1,0 +1,6 @@
+char 0: Hilbert-driven basis G0 of size 251; reduce(I, G0) size (0 expected): 0
+MUST BE 0 0 0 : l_i * g^2 mod G0 : 0 0 0
+control, must be nonzero: g^2 mod G0 is zero? 0 ; l_1 mod G0 is zero? 0
+char 0: plain std of I + (l1,l2,l3): size 35 dim 3
+MUST BE 0 0 0 : b_j * h^2 mod G1 : 0 0 0
+control, must be nonzero: h^2 mod G1 is zero? 0 ; b_1 mod G1 is zero? 0

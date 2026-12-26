@@ -1,0 +1,6 @@
+DESIGN D6-B: unit ideal first reached at k = 16 of 66
+pruned product g = (x(0)-x(2))(x(0)-x(7))(x(1)-x(6))
+mod 32003: least N with g^N in I: 2
+char 0: Hilbert-driven basis size 257, reduce(I, G0) size (0 expected): 0
+char 0 MUST BE 0: g^2 mod G0 = 0
+char 0 control, must be nonzero (1 = nonzero): 1

@@ -1,0 +1,755 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\hypersetup{pdftitle={Additive-multiplicative magic squares: a ceiling for parallel classes, pandiagonal squares of order 7, and elliptic squares of order 5},pdfauthor={Tom Ciszek}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\repo}{\url{https://github.com/t1c1/add-mult-magic-squares}}
+
+\title[Additive-multiplicative magic squares]{Additive-multiplicative magic squares:\\
+a ceiling for parallel classes, pandiagonal squares\\ of order 7, and elliptic squares of order 5}
+\author{Tom Ciszek}
+\address{Los Angeles, California}
+\thanks{The author studied mathematics and operations research (B.S., Mathematical Decision Sciences) and
+information science (M.S.) at the University of North Carolina at Chapel Hill, and trained as a librarian.}
+\date{26 December 2026}
+\subjclass[2020]{Primary 05B15; Secondary 11G05, 05B30, 00A08}
+\keywords{Additive-multiplicative magic squares, pandiagonal magic squares, elliptic curves, torsion points,
+Howell designs}
+
+\begin{document}
+\begin{abstract}
+An additive-multiplicative magic square has distinct entries and the same sum and the same product on every row,
+every column and both diagonals. Whether one exists with positive integer entries is open for orders $5$ and $6$.
+We prove that an array on an affine plane of order $n$ in which $n-1$ of the $n+1$ parallel classes of lines have
+one sum and one product each must repeat an entry. So no pandiagonal additive-multiplicative magic square of order $5$
+exists, in any field of characteristic zero. At order $7$ the bound allows five classes, and we attain it with
+positive integers: elliptic curves with a rational point of order $7$ give infinitely many pandiagonal
+additive-multiplicative magic squares of order $7$ with distinct positive integer entries. The smallest we found has
+largest entry $1\,361\,360$. For order $5$ we report a complete search (no additive-multiplicative magic square of
+distinct positive integers with all entries at most $1\,200$) and four new squares that meet $23$ of the $24$
+conditions, and we add to the recent note of Bellver-Arnau on elliptic squares: rational entries force rational
+data, which settles his second question; the conditions for a second diagonal that is not a line are made explicit;
+and an explicit square with $25$ distinct positive real entries in a biquadratic field satisfies all $24$ conditions,
+which answers his closing question for real data. Finally, exact computation shows that Horner's product
+construction, extended from pairs of orthogonal Latin squares to Howell designs, gives no square of order $5$ or $6$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+An \emph{additive-multiplicative magic square} of order $n$, or \emph{add-mult square}, is an $n\times n$ array of
+distinct numbers whose $n$ rows, $n$ columns and two diagonals all have the same sum $S$ and the same product $P$.
+It is \emph{pandiagonal} if all the broken diagonals, of both directions, have the sum $S$ and the product $P$ as
+well.
+In the classical problem the entries are positive integers. Horner constructed the first examples, of orders $9$
+and $8$ \cite{H}; Miquel found one of order $7$ by computer search in 2016, and examples are known for every order
+from $7$ to $22$ \cite{Bo}. There is none of order $3$ or $4$ \cite{Bo,CL}. Orders $5$ and $6$ are open; they are
+Boyer's enigmas 6 and 6a \cite{Bo}.
+
+On 24 December 2026 Bellver-Arnau \cite{B} published a construction of \emph{elliptic squares} of order $5$ from
+curves with a rational point of order $5$. It makes $22$ of the $24$ conditions automatic, gives infinitely many
+add-mult squares of order $5$ with integer entries of both signs, and proves that the squares of that family never
+have entries of one sign. His note ends with three open questions. We use its notation and its results throughout
+Section~\ref{sec:five}, and Section~\ref{sec:seven} runs its construction at order $7$.
+
+The results of this paper are the following.
+\begin{enumerate}
+\item \emph{A ceiling} (Section~\ref{sec:ceiling}). On an affine plane of order $n$, an array with $n-1$
+additive-multiplicative parallel classes repeats an entry (Theorem~\ref{thm:ceiling}). Hence there is no pandiagonal
+add-mult square of order $5$ (Corollary~\ref{cor:five}; asserted for real entries in \cite{A}, see
+Remark~\ref{rem:prior}), and a square of prime order $n$ with distinct entries has at
+most $n-2$ such classes: three at order $5$, five at order $7$.
+\item \emph{Order $7$} (Section~\ref{sec:seven}). Curves with a rational point of order $7$ give infinitely many
+pandiagonal add-mult squares of order $7$ with distinct positive integer entries, each with exactly five
+additive-multiplicative classes (Theorem~\ref{thm:seven}). We have found no pandiagonal add-mult
+square of positive integers in the literature: none of the add-mult squares of orders $7$ to $32$ printed in
+\cite{Bo} or offered there as files is pandiagonal.
+\item \emph{Order $5$, search} (Section~\ref{sec:search}). There is no add-mult square of order $5$ with distinct
+positive integer entries all at most $1\,200$; the published bound was $401$ \cite{Bo}. The complete list of the
+$2\,634$ semi-magic squares in this range contains seven squares meeting $23$ of the $24$ conditions, six of them
+primitive. Four are new. All six are multiples of elliptic squares with rational data, which we give.
+\item \emph{Order $5$, elliptic squares} (Section~\ref{sec:five}). If a multiple of an elliptic square has rational
+entries, its data are rational (Proposition~\ref{prop:rational}); this answers question (2) of \cite{B}. For question
+(1) we show that the $150$ possible second diagonals that are not lines form one orbit of the symmetries, give the
+two conditions explicitly (Proposition~\ref{prop:crooked}), and exhibit an elliptic square with rational $b$ and
+positive real entries that satisfies all $24$ conditions (Proposition~\ref{prop:real}). So the sign obstruction of
+\cite{B} does not extend to second diagonals that are not lines. Whether such a square exists with rational data
+remains open. We also record that there are infinitely many squares of positive integers meeting $23$ of the $24$
+conditions, of both kinds (Corollary~\ref{cor:infinite}).
+\item \emph{Horner's construction} (Section~\ref{sec:pairs}). Horner's squares are products $x_ax_b$ over a design in
+which every line contains every symbol once. At order $6$ there are no orthogonal Latin squares, but there are
+Howell designs. We determine all such designs with both diagonals at orders $5$ and $6$ and show by exact
+computation that none carries a square (Theorem~\ref{thm:pairs}).
+\end{enumerate}
+Sections~\ref{sec:ceiling}, \ref{sec:seven} and \ref{sec:five} contain complete proofs. Sections~\ref{sec:search}
+and \ref{sec:pairs} report computations. All squares, designs and certificates, and the programs that produced them,
+are available in the repository
+\begin{center}\repo\end{center}
+together with a script that re-derives every square printed here from its parameters and checks it in exact
+arithmetic.
+
+\section{At most \texorpdfstring{$n-2$}{n-2} additive-multiplicative classes}\label{sec:ceiling}
+An \emph{affine plane of order $n$} is a set of $n^2$ points with a family of $n$-point subsets, the lines, such that
+two distinct points lie on exactly one line and the lines fall into $n+1$ \emph{parallel classes}, each a partition
+of the points into $n$ lines. Every point lies on one line of each class, and two lines of different classes meet in
+one point. For a prime $n$ the cells $(i,j)\in(\Z/n)^2$ of an $n\times n$ array form such a plane, with the lines
+$\{p+h\delta: h\in\Z/n\}$, $\delta\ne0$; for odd $n$ its rows, its columns and all its diagonals, broken ones
+included, are the four classes of directions $(0,1)$, $(1,0)$, $(1,1)$, $(1,-1)$.
+
+Let $M$ be a function on the points with values in a field. A parallel class is \emph{additive-multiplicative} for
+$M$ if its $n$ lines all have the same sum and all have the same product.
+
+\begin{theorem}\label{thm:ceiling}
+Let $M$ be a function on the points of an affine plane of order $n\ge2$ with values in a field $K$ of
+characteristic zero. Suppose that $n-1$ of the $n+1$ parallel classes are additive-multiplicative for $M$.
+\begin{enumerate}
+\item[(a)] $M$ takes some value at two different points.
+\item[(b)] If $K=\R$, $n$ is odd and $M$ has no zero, then $M$ is constant on every line of one of the two
+remaining classes.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If $M(x)=0$ for some point $x$, then in an additive-multiplicative class the line through $x$ has product $0$, so
+all $n$ lines of that class have product $0$ and $M$ has at least $n\ge2$ zeros, which proves (a) in this case. So
+we may assume that $M$ has no zero.
+
+Let $\mathcal A$ and $\mathcal B$ be the two remaining classes. Each point $x$ lies on one line $p(x)$ of $\mathcal A$
+and one line $q(x)$ of $\mathcal B$, and $x\mapsto(p(x),q(x))$ is a bijection from the points to
+$\mathcal A\times\mathcal B$. We write $M(p,q)$ for the value of $M$ at the point where $p$ and $q$ meet.
+
+Fix a point $x$ and add the sums of the $n+1$ lines through $x$. Every other point lies on exactly one of these lines
+and $x$ lies on all of them, so the result is $nM(x)+\Sigma$, where $\Sigma$ is the sum of all values. The lines of
+the $n-1$ additive-multiplicative classes contribute a constant that does not depend on $x$, and the two others
+contribute the sum of the line $p(x)$ and the sum of the line $q(x)$. Hence there are $u_p,v_q\in K$ with
+\begin{equation}\label{eq:sum}
+M(p,q)=u_p+v_q\qquad(p\in\mathcal A,\ q\in\mathcal B).
+\end{equation}
+The same count with products gives
+\begin{equation}\label{eq:prod}
+M(p,q)^n\,\Pi=c\,A_p\,B_q ,
+\end{equation}
+where $\Pi\ne0$ is the product of all values, $c\ne0$ is a constant and $A_p$, $B_q$ are the products of the lines
+$p$ and $q$.
+
+(b) As $n$ is odd, every real number has a unique real $n$-th root, so \eqref{eq:prod} gives $M(p,q)=U_pV_q$ with
+real $U_p$, $V_q$. The matrix $(M(p,q))$ then has rank one and its $2\times2$ minors vanish. By \eqref{eq:sum},
+\[(u_p+v_q)(u_{p'}+v_{q'})-(u_p+v_{q'})(u_{p'}+v_q)=(u_p-u_{p'})(v_{q'}-v_q)=0\]
+for all $p,p'\in\mathcal A$ and $q,q'\in\mathcal B$. So $u$ is constant or $v$ is constant. In the first case $M$
+is constant on every line of $\mathcal B$, in the second on every line of $\mathcal A$.
+
+(a) Suppose that the values of $M$ are pairwise distinct. If $n=2$, the one additive-multiplicative class consists of
+two lines $\{a,b\}$ and $\{c,d\}$ with $a+b=c+d$ and $ab=cd$, so $\{a,b\}=\{c,d\}$, a contradiction. Let $n\ge3$. By
+\eqref{eq:sum} the $u_p$ are pairwise distinct and so are the $v_q$. Fix $p_0\in\mathcal A$; replacing $u_p$ by
+$u_p-u_{p_0}$ and $v_q$ by $v_q+u_{p_0}$ we may assume $u_{p_0}=0$, so that $M(p_0,q)=v_q\ne0$ and $u_p\ne0$ for
+$p\ne p_0$. By \eqref{eq:prod}, for $p\ne p_0$ the quotient $M(p,q)^n/M(p_0,q)^n=A_p/A_{p_0}=:r_p$ does not depend
+on $q$. So the $n$ distinct numbers $v_q$ are roots of the polynomial
+\[f_p(v)=(u_p+v)^n-r_p\,v^n ,\]
+of degree at most $n$, whose coefficients of $v^{n-1}$ and $v^{n-2}$ are $nu_p\ne0$ and $\binom n2u_p^2$. Take
+$p_1\ne p_2$, both different from $p_0$. The polynomials $f_{p_1}$ and $f_{p_2}$ are non-zero, have degree at most
+$n$ and have the same $n$ distinct roots, so $f_{p_1}=\lambda f_{p_2}$ for some $\lambda\in K$. Comparing the two
+coefficients gives $u_{p_1}=\lambda u_{p_2}$ and $u_{p_1}^2=\lambda u_{p_2}^2$, hence $u_{p_1}=u_{p_2}$, a
+contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:five}
+There is no pandiagonal additive-multiplicative magic square of order $5$ with entries in a field of characteristic
+zero. More generally, for a prime $n$, an $n\times n$ array of distinct numbers has at most $n-2$
+additive-multiplicative parallel classes.
+\end{corollary}
+\begin{proof}
+A pandiagonal square of order $5$ has four additive-multiplicative classes, and $n-1=4$.
+\end{proof}
+
+\begin{remark}[Earlier statements]\label{rem:prior}
+By the product count in the proof of Theorem~\ref{thm:ceiling}, every pandiagonal multiplicative square of order $5$
+with real non-zero entries is an array $U_pV_q$ of products of pairs of ten numbers. For these arrays the
+impossibility of making all pandiagonal sums equal as well is asserted, without a complete argument, in \cite{A};
+so the first statement of Corollary~\ref{cor:five} is asserted there for real entries.
+The additive half of the proof, formula \eqref{eq:sum}, is a standard fact about functions on affine planes; see
+\cite[Proposition~2.2]{B} for three classes at order $5$ and \cite[Lemma~2.1]{ACW} in general. We have not found the
+multiplicative half or the bound $n-2$ in the literature.
+\end{remark}
+
+\begin{remark}[Scope and sharpness]\label{rem:sharp}
+(i) The theorem does not decide the open problem. A magic square of order $5$ needs two classes, the rows and the
+columns, and two further lines. Elliptic squares \cite{B} supply three classes, which is the maximum, and one further
+line is then needed.
+
+(ii) A pandiagonal square has four additive-multiplicative classes, so the theorem excludes it only at order $5$;
+for composite $n$ the lines $\{p+h\delta\}$ do not even form an affine plane. In part (b) the hypothesis that $n$ is odd cannot be
+dropped: over the plane of order $4$ there are arrays with three additive-multiplicative classes that are constant
+on no line.
+
+(iii) Over $\C$ the bound $n-2$ is attained for every odd prime $n$ by a one-line example. Let $\zeta$ be a
+primitive $n$-th root of unity and $M(p,q)=\zeta^p+t\zeta^q$ on $(\Z/n)^2$, with $t$ generic. On a line along which
+$p$, $q$ and $p-q$ all vary, the sum is $0$ and the product is $\prod_h\zeta^h\prod_h(1+t\zeta^h)=1+t^n$. So all
+classes are additive-multiplicative except the three on which $p$, $q$ or $p-q$ is constant. For $n=7$ a linear
+change of coordinates moves these three classes away from the rows, the columns and both diagonals:
+$\zeta^{i+2j}+t\zeta^{3i+j}$ is a pandiagonal add-mult square of order $7$ with entries in $\Q(\zeta)$. The content
+of the next section is that this is possible with positive integers.
+\end{remark}
+
+\section{Pandiagonal squares of order 7}\label{sec:seven}
+\subsection{Squares from a torsion point}
+Let $E: y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6$ be an elliptic curve over $\C$ with neutral element $O$. For
+$X,Y\in E$ let $\lambda(X,Y)$ be the slope of the line through $X$ and $Y$, tangent to $E$ if $X=Y$, and put
+\[\Phi(X_1,X_2,X_3)=-\bigl(\lambda(X_1,X_2)+\lambda(X_1+X_2,X_3)+a_1\bigr).\]
+This is the function of \cite[Definition~1.1]{B}, written for a general Weierstrass equation. Let $\Lambda$ be the
+period lattice with $x=\wp(z)-(a_1^2+4a_2)/12$ and $2y+a_1x+a_3=\wp'(z)$, and let $\zeta$, $\sigma$ be the
+Weierstrass functions of $\Lambda$. The addition formula for $\zeta$ reads
+$\zeta(z_1+z_2)=\zeta(z_1)+\zeta(z_2)+\lambda(X_1,X_2)+a_1/2$, so that, if $z_i$ represents $X_i$,
+\begin{equation}\label{eq:phi}
+\Phi(X_1,X_2,X_3)=\zeta(z_1)+\zeta(z_2)+\zeta(z_3)-\zeta(z_1+z_2+z_3)
+=\frac{\sigma(z_1+z_2)\,\sigma(z_2+z_3)\,\sigma(z_3+z_1)}{\sigma(z_1)\,\sigma(z_2)\,\sigma(z_3)\,\sigma(z_1+z_2+z_3)} ,
+\end{equation}
+the second equality being classical \cite[Lemma~3.1]{B}. The entry $\Phi(X_1,X_2,X_3)$ is finite and non-zero when
+none of the points $X_m$, $X_m+X_n$ $(m\ne n)$ and $X_1+X_2+X_3$ is $O$.
+
+\begin{proposition}[after {\cite[Theorem~3.2]{B}}]\label{prop:waves}
+Let $T\in E$ be a point of order $N\ge3$, let $U,V,W\in E$, and let $k_1,k_2,k_3$ be linear forms on $\Z^2$ with
+integer coefficients and $k_1+k_2+k_3=0$. For $(i,j)\in(\Z/N)^2$ put
+\[M_{ij}=\Phi\bigl(U+k_1(i,j)T,\ V+k_2(i,j)T,\ W+k_3(i,j)T\bigr),\]
+and suppose that these $N^2$ numbers are finite and non-zero. Then all the lines $\{p+h\delta:h\in\Z/N\}$ of
+$(\Z/N)^2$ whose direction $\delta$ satisfies $\gcd(k_m(\delta),N)=1$ for $m=1,2,3$ have the same sum and the same
+product.
+\end{proposition}
+\begin{proof}
+This is the argument of \cite[Section~3]{B} with $5$ replaced by $N$. Let $\tau$ represent $T$, so
+$\omega=N\tau\in\Lambda$, and let $\eta$ be the quasi-period map. The functions $\zeta^*(z)=\zeta(z)-\eta(\omega)z/\omega$
+and $\sigma^*(z)=e^{-\eta(\omega)z^2/(2\omega)}\sigma(z)$ satisfy $\zeta^*(z+\omega)=\zeta^*(z)$ and
+$\sigma^*(z+\omega)=\pm\sigma^*(z)$, and \eqref{eq:phi} holds with $\zeta^*$, $\sigma^*$ in place of $\zeta$,
+$\sigma$. Let $u,v,w$ represent $U,V,W$ and $s=u+v+w$. As the integers $k_1,k_2,k_3$ add up to $0$ in every cell,
+\[M_{ij}=\alpha_1(k_1)+\alpha_2(k_2)+\alpha_3(k_3)-\zeta^*(s)=\frac{\varphi_1(k_1)\,\varphi_2(k_2)\,\varphi_3(k_3)}{\sigma^*(s)},\]
+with $\alpha_1(h)=\zeta^*(u+h\tau)$ and $\varphi_1(h)=\sigma^*(s-u-h\tau)/\sigma^*(u+h\tau)$, and likewise for
+$v$ and $w$. These functions of $h$ depend only on $h$ modulo $N$. Suppose
+that a line as in the statement exists; then each $k_m$ takes every value modulo $N$ on the cells. As the entries are
+finite and non-zero, none of the points $U+hT$, $V+hT$, $W+hT$, $U+V+hT$, $U+W+hT$, $V+W+hT$ $(h\in\Z/N)$ and
+$U+V+W$ is $O$, as in \cite[proof of Theorem~3.2]{B}; so the $\alpha_m$ are finite and the $\varphi_m$ are finite and
+non-zero. On such a line each $k_m$ takes every value modulo $N$ once, so its sum is
+$\sum_{h}(\alpha_1+\alpha_2+\alpha_3)(h)-N\zeta^*(s)$ and its product is
+$\prod_h\varphi_1(h)\varphi_2(h)\varphi_3(h)/\sigma^*(s)^N$.
+\end{proof}
+
+\subsection{Order 7}
+For $d\in\Q\setminus\{0,1\}$ let
+\[E_d:\quad y^2+(1+d-d^2)\,xy+(d^2-d^3)\,y=x^3+(d^2-d^3)\,x^2 .\]
+Its discriminant is $d^7(d-1)^7(d^3-8d^2+5d+1)\ne0$, and $T=(0,0)$ is a point of order $7$; every elliptic curve
+over $\Q$ with a rational point of order $7$ is of this form \cite{K}. For $U,V,W\in E_d$ let $M(U,V,W)$ be the
+$7\times7$ matrix with entries
+\begin{equation}\label{eq:seven}
+M_{ij}=\Phi\bigl(U+(j-2i)T,\ V+(6i-2j)T,\ W+(j-4i)T\bigr),\qquad i,j\in\{0,\dots,6\},
+\end{equation}
+where $i$ is the row and $j$ the column. Two squares are \emph{equivalent} if one is obtained from the other by
+multiplying all entries by a constant and permuting the cells by a permutation that maps the set of the $28$ rows,
+columns and diagonals, broken ones included, to itself.
+
+\begin{theorem}\label{thm:seven}
+\begin{enumerate}
+\item[(a)] If the $49$ entries of $M(U,V,W)$ are finite and non-zero, then its $7$ rows, its $7$ columns, its $14$
+diagonals of both directions, broken ones included, and the $7$ lines of direction $(1,5)$ all have the same sum and
+the same product. If the entries are moreover pairwise distinct, $M(U,V,W)$ is a pandiagonal add-mult square.
+\item[(b)] There are infinitely many pairwise inequivalent pandiagonal add-mult squares of order $7$ whose entries
+are distinct positive integers.
+\item[(c)] The squares of {\rm(a)} with distinct real entries have exactly five additive-multiplicative parallel
+classes, the largest number that Theorem~\ref{thm:ceiling} allows at order $7$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) The forms $k_1=j-2i$, $k_2=6i-2j$, $k_3=j-4i$ add up to $0$. Their values on the directions $(0,1)$, $(1,0)$,
+$(1,1)$, $(1,-1)$, $(1,5)$ are $(1,-2,1)$, $(-2,6,-4)$, $(-1,4,-3)$, $(-3,8,-5)$, $(3,-4,1)$, all prime to $7$.
+Proposition~\ref{prop:waves} applies. The three remaining directions $(1,2)$, $(1,3)$, $(1,4)$ are those on which
+$k_1$, $k_2$, $k_3$ vanish.
+
+(b) Let $d=-45/11$, so that $E_d$ is $y^2-\frac{2399}{121}xy+\frac{113400}{1331}y=x^3+\frac{113400}{1331}x^2$, and
+\[U=\Bigl(\tfrac{22680}{14641},\tfrac{6350400}{1771561}\Bigr),\quad
+V=\Bigl(-\tfrac{22680}{121},-\tfrac{2721600}{1331}\Bigr),\quad
+W=\Bigl(\tfrac{3240}{1331},\tfrac{1749600}{161051}\Bigr).\]
+These are points of $E_d(\Q)$, and $10285\,M(U,V,W)$ is the matrix of Table~\ref{tab:seven}, with $49$ distinct
+positive integer entries (exact computation). By Mazur's theorem \cite{Ma} the torsion subgroup of $E_d(\Q)$ is $\langle T\rangle$, so
+$V$, which is not a multiple of $T$, has infinite order.
+
+For $X$ in $E_d(\R)$ near $V$ the entries of $M(U,X,W)$ are continuous functions of $X$, so they are finite,
+positive and pairwise distinct for all $X$ in an open arc $I$ around $V$. The points $(2m+1)V$, $m\in\Z$, lie in
+the connected component of $V$, and they are dense in it, because the multiples of $2V$ form an infinite subgroup
+of the identity component, which is a circle. So infinitely many of them lie in $I$. Each gives, by (a), a matrix of
+distinct positive rational numbers with the same sum and the same product on its $28$ lines, and a multiple of it
+has integer entries.
+
+It remains to see that these squares fall into infinitely many equivalence classes. By \eqref{eq:phi} the entry of
+the cell $(i,j)$, as a function of $X$, has a simple pole at $X=-k_2(i,j)T$, and the entry of a cell with another
+value of $k_2$ is finite there, because $U$, $W$ and $U+W$ are not multiples of $T$ (otherwise an entry of
+Table~\ref{tab:seven} would be zero or infinite). So the quotient of these two
+entries is not constant, and the map from $E_d$ to the projective space $\mathbb P^{48}$ given by the $49$ entries
+is not constant; hence it has finite fibres. An equivalence class is a finite set of points of $\mathbb P^{48}$. So
+each class contains $M(U,X,W)$ for finitely many $X$ only.
+
+(c) By (a) five classes are additive-multiplicative, and by Corollary~\ref{cor:five} at most five are.
+\end{proof}
+
+\begin{table}[ht]
+\footnotesize
+\[\begin{array}{rrrrrrr}
+746640 & 818125 & 896954 & 583440 & 859950 & 624750 & 1361360 \\
+595595 & 1234800 & 571200 & 972400 & 959225 & 678249 & 879750 \\
+1106105 & 867969 & 701250 & 1245335 & 599760 & 616000 & 754800 \\
+684250 & 553520 & 720720 & 937125 & 1055054 & 1244400 & 696150 \\
+1239504 & 1060800 & 674050 & 707625 & 559130 & 706860 & 943250 \\
+631125 & 752675 & 1282820 & 874944 & 680000 & 1063010 & 606645 \\
+888000 & 603330 & 1044225 & 570350 & 1178100 & 957950 & 649264
+\end{array}\]
+\caption{A pandiagonal additive-multiplicative magic square of order $7$. Each of its $7$ rows, $7$ columns and
+$14$ diagonals, broken ones included, has sum $S=5\,891\,219$ and product
+$P=2^{15}\cdot3^{7}\cdot5^{12}\cdot7^{6}\cdot11^{3}\cdot13^{3}\cdot17^{6}\cdot23\cdot31\cdot37\cdot61$.}
+\label{tab:seven}
+\end{table}
+
+\begin{remark}
+The square of Table~\ref{tab:seven} is the smallest that we found in a search over the curves $E_d$ with $d$ of
+height at most $300$ and over small combinations of independent points; the next ones have largest entries $1\,772\,771$
+$(d=-7/8)$, $2\,375\,835$ $(d=-45/11)$ and $4\,637\,600$ $(d=-11/24)$. In our search, curves of rank at least $2$ gave much
+smaller squares than curves of rank $1$. We do not know whether the family contains smaller squares. For comparison,
+Miquel's square of order $7$, which is not pandiagonal, has largest entry $252$ \cite{Bo}.
+\end{remark}
+
+\begin{remark}[Why order $7$]\label{rem:only7}
+With a rational curve and a rational torsion point, Proposition~\ref{prop:waves} gives pandiagonal squares only for
+$N=7$. The rows, the columns and both diagonal directions are covered only if every form $k_m=a_mi+b_mj$ has
+$b_m$, $a_m$, $a_m+b_m$ and $a_m-b_m$ prime to $N$. If $N$ is even, the three odd numbers $b_1,b_2,b_3$ cannot add
+up to $0$. If $3$ divides $N$, then $a_m\equiv\pm b_m$ modulo $3$, so $a_m+b_m$ or $a_m-b_m$ is divisible by $3$.
+A point of order $N$ on an elliptic curve over $\Q$ exists only for $N\le10$ and $N=12$ \cite{Ma}, which leaves
+$N=5$ and $N=7$. For $N=5$ the three forms would have to vanish on three different directions, because two
+proportional forms give the same triple $(k_1,k_2,k_3)$, hence the same entry, to all the cells of a line; and
+only two directions are left. This is the case excluded by Corollary~\ref{cor:five}.
+\end{remark}
+
+\section{Order 5: a complete search and the squares with 23 of 24 conditions}\label{sec:search}
+A square of distinct positive integers is \emph{semi-magic} here if its rows and columns all have the same sum $S$
+and the same product $P$. It is taken up to permutations of the rows, permutations of the columns and
+transposition. Two of its transversals can be the two diagonals of some arrangement exactly when, as maps
+$s,t$ from rows to columns, $s^{-1}t$ is an involution with one fixed point. A semi-magic square with such a pair
+meeting $k$ of the four diagonal conditions (two sums, two products) meets $20+k$ of the $24$ conditions of an
+add-mult square.
+
+\begin{proposition}[computation]\label{prop:search}
+There is no additive-multiplicative magic square of order $5$ with distinct positive integer entries all at most
+$1\,200$. There are exactly $2\,634$ semi-magic squares with all entries at most $1\,200$, of which $2\,195$ are
+primitive (entries with no common factor). Exactly seven of them meet $23$ of the $24$ conditions in some
+arrangement: the six primitive squares of Table~\ref{tab:near} and the double of the first.
+\end{proposition}
+
+\noindent\emph{Method.} For a bound $B$ the program (\texttt{bound5b.c} in the repository) lists every integer $P$
+that can be the common product: a prime
+factor of $P$ divides at least five entries, which bounds the primes by $B/5$ and their exponents, and $P^5$ is at
+most the product of the $25$ largest integers up to $B$. For each $P$ it lists the sets of five distinct divisors of
+$P$, at most $B$, with product $P$, groups them by their sum, and finds by exhaustive search every way to choose
+five rows and five columns among the sets with one sum. Each semi-magic square is then examined with all its $120$
+transversals. For $B=1\,200$ there are $26\,215\,305\,362$ admissible products. The number of products processed
+agrees with an independent count; the ten runs with smaller bounds, from $150$ to $1\,100$, made with different partitions
+of the work, give exactly the squares of the final list within their bounds; the bound $275$ reproduces the count of $20$
+semi-magic squares reported by Morgenstern \cite{Bo}; and every published semi-magic square in the range, with its
+multiples, is in the list. Table~\ref{tab:census} gives the counts.
+
+\begin{table}[ht]
+\footnotesize
+\begin{tabular}{rrrrrrrrrrrrr}
+\toprule
+$B$ & 182 & 200 & 275 & 400 & 500 & 600 & 700 & 800 & 900 & 1000 & 1100 & 1200\\
+\midrule
+semi-magic & 1 & 5 & 20 & 80 & 163 & 351 & 568 & 861 & 1186 & 1559 & 2053 & 2634\\
+primitive & 1 & 5 & 20 & 75 & 150 & 323 & 510 & 763 & 1046 & 1357 & 1755 & 2195\\
+23 of 24 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 1 & 3 & 4 & 6 & 7\\
+magic & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Additive-multiplicative semi-magic squares of order $5$ with all entries at most $B$. The first column,
+$B=182$, is the smallest possible largest entry.}
+\label{tab:census}
+\end{table}
+
+\begin{table}[ht]
+\footnotesize\setlength{\arraycolsep}{2.4pt}
+\[\begin{array}{c@{\qquad}c@{\qquad}c}
+\begin{array}{rrrrr}341 & 221 & 594 & 399 & 315 \\ 209 & 567 & 385 & 403 & 306 \\ 585 & 434 & 323 & 297 & 231 \\ 357 & 363 & 351 & 210 & 589 \\ 378 & 285 & 217 & 561 & 429\end{array}&
+\begin{array}{rrrrr}117 & 675 & 357 & 798 & 575 \\ 510 & 665 & 897 & 135 & 315 \\ 621 & 105 & 630 & 425 & 741 \\ 875 & 663 & 513 & 345 & 126 \\ 399 & 414 & 125 & 819 & 765\end{array}&
+\begin{array}{rrrrr}495 & 714 & 682 & 800 & 840 \\ 770 & 720 & 880 & 510 & 651 \\ 850 & 496 & 700 & 693 & 792 \\ 672 & 726 & 765 & 868 & 500 \\ 744 & 875 & 504 & 660 & 748\end{array}\\[1ex]
+S=1870,\ \text{anti-diag.\ sum }1782 & S=2522,\ \text{anti-diag.\ sum }2402 & S=3531,\ \text{anti-diag.\ sum }3520\\[2ex]
+\begin{array}{rrrrr}627 & 493 & 924 & 720 & 756 \\ 528 & 945 & 792 & 646 & 609 \\ 952 & 684 & 696 & 693 & 495 \\ 783 & 726 & 595 & 504 & 912 \\ 630 & 672 & 513 & 957 & 748\end{array}&
+\begin{array}{rrrrr}455 & 245 & 1007 & 605 & 340 \\ 209 & 935 & 500 & 637 & 371 \\ 980 & 689 & 385 & 323 & 275 \\ 425 & 475 & 539 & 212 & 1001 \\ 583 & 308 & 221 & 875 & 665\end{array}&
+\begin{array}{rrrrr}170 & 644 & 1064 & 320 & 700 \\ 380 & 1024 & 500 & 161 & 833 \\ 920 & 140 & 392 & 646 & 800 \\ 448 & 665 & 782 & 875 & 128 \\ 980 & 425 & 160 & 896 & 437\end{array}\\[1ex]
+S=3520,\ \text{anti-diag.\ sum }3454 & S=2652,\ \text{anti-diag.\ sum }2420 & S=2898,\ \text{anti-diag.\ product }\tfrac{2401}{2176}P
+\end{array}\]
+\caption{The six primitive squares with all entries at most $1\,200$ that meet $23$ of the $24$ conditions. In each,
+the rows, the columns and the main diagonal have sum $S$ and product $P$. Under each square are $S$ and the one
+condition that the anti-diagonal fails. The first is due to Ticozzelli (December 2026) and the second to Morgenstern (2024)
+\cite{Bo}; the other four are new.}
+\label{tab:near}
+\end{table}
+
+All six squares come from the construction of \cite{B}, recalled in Section~\ref{sec:five}.
+
+\begin{proposition}\label{prop:data}
+Each square of Table~\ref{tab:near} is $\lambda\,M(U,V,W)$ for the elliptic square $M(U,V,W)$ of \cite{B} on the curve
+$E_b$ with the data of Table~\ref{tab:data}. In the first five, $V+W=U$; in the sixth, $x(U)=b/2$.
+\end{proposition}
+
+For the first two squares elliptic data are given in \cite[Table~3]{B}; the data of Table~\ref{tab:data} differ from
+them by the symmetries of Section~\ref{sec:five}.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{rrrlll}
+\toprule
+$S$ & $b$ & $\lambda$ & $U$ & $V$ & $W$\\
+\midrule
+$1870$ & $-\frac{5}{63}$ & $252$ & $(-\tfrac{1}{12},\ \tfrac{1}{216})$ & $(-\tfrac{10}{63},\ \tfrac{20}{567})$ & $(-\tfrac{20}{189},\ \tfrac{25}{1701})$\\[0.5ex]
+$2522$ & $\frac{7}{15}$ & $-180$ & $(-\tfrac{7}{20},\ \tfrac{49}{120})$ & $(\tfrac{7}{12},\ \tfrac{7}{24})$ & $(\tfrac{21}{80},\ \tfrac{441}{1600})$\\[0.5ex]
+$3531$ & $\frac{63}{5}$ & $20$ & $(-\tfrac{84}{5},\ -\tfrac{2352}{25})$ & $(\tfrac{21}{5},\ \tfrac{294}{5})$ & $(-7,\ -\tfrac{98}{5})$\\[0.5ex]
+$3520$ & $-\frac{8}{105}$ & $315$ & $(-\tfrac{2}{25},\ \tfrac{4}{875})$ & $(-\tfrac{2}{21},\ \tfrac{2}{147})$ & $(-\tfrac{4}{21},\ \tfrac{16}{245})$\\[0.5ex]
+$2652$ & $-\frac{5}{84}$ & $504$ & $(-\tfrac{5}{81},\ \tfrac{25}{10206})$ & $(-\tfrac{10}{63},\ \tfrac{25}{756})$ & $(-\tfrac{5}{72},\ \tfrac{5}{864})$\\[0.5ex]
+$2898$ & $-\frac{48}{55}$ & $-165$ & $(-\tfrac{24}{55},\ -\tfrac{192}{605})$ & $(-\tfrac{16}{25},\ \tfrac{64}{125})$ & $(\tfrac{144}{55},\ -\tfrac{5184}{605})$\\
+\bottomrule
+\end{tabular}
+\caption{Elliptic data of the squares of Table~\ref{tab:near}: the square is $\lambda\,M(U,V,W)$ on $E_b$, with rows
+$i=-2,\dots,2$ and columns $j=-2,\dots,2$ as in \cite{B}.}
+\label{tab:data}
+\end{table}
+
+\begin{remark}
+(i) The curves $E_b$ and $E_{-1/b}$ are isomorphic \cite[Section~6]{B}. So the squares of sums $1870$ and $3531$ lie
+on the same curve $E_{63/5}$, the square of sum $2898$ lies on $E_{55/48}$, the curve of Morgenstern's square of
+sum $4259$, and the square of sum $2652$ lies on $E_{-5/84}$, the curve of the square of sum $4511$
+\cite[Table~3]{B}.
+
+(ii) The $25$ numbers of the square of sum $3520$ form a second square with $23$ of the $24$ conditions, in which
+the anti-diagonal has the right sum and its product is $\frac{27753}{29792}P$. There the second diagonal is not a
+line of the classes $\cK_1,\cK_2,\cK_3$ of Section~\ref{sec:five}; see Remark~\ref{rem:crookedexamples}.
+
+(iii) \emph{Order $6$.} The same program lists all $10\,321$ semi-magic squares of order $6$ with entries at most
+$225$. None is magic and none meets $27$ of the $28$ conditions; $427$ meet $26$. This range is contained in the
+range excluded by Morgenstern (largest entry below $240$, \cite{Bo}), so the bound is not new; the complete list is
+in the data files.
+\end{remark}
+
+\section{Elliptic squares of order 5}\label{sec:five}
+\subsection{The construction of Bellver-Arnau}
+We recall \cite{B}. For $b$ with $b(b^2-11b-1)\ne0$ let $E_b: y^2+(1-b)xy-by=x^3-bx^2$; the point $T=(0,0)$ has
+order $5$, with $x(\pm T)=0$ and $x(\pm2T)=b$. For $U,V,W\in E_b$ the \emph{elliptic square} $M(U,V,W)$ has entries
+\[M_{ij}=\Phi\bigl(U+k_1T,\ V+k_2T,\ W+k_3T\bigr),\qquad (k_1,k_2,k_3)=(-(i+j),\,2j-i,\,2i-j),\]
+for $i,j\in\{-2,\dots,2\}$. Indices are read modulo $5$. Let $\cR$, $\cC$, $\cD$ be the classes of the rows, of the columns and of the lines
+$\{i-j=c\}$, and $\cK_m$ the class of the lines $\{k_m=c\}$. With the notation of the proof of
+Proposition~\ref{prop:waves} for $N=5$,
+\begin{equation}\label{eq:wave5}
+M_{ij}=\alpha_1(k_1)+\alpha_2(k_2)+\alpha_3(k_3)-\zeta^*(s)=\frac{\varphi_1(k_1)\varphi_2(k_2)\varphi_3(k_3)}{\sigma^*(s)}
+\end{equation}
+\cite[Theorem~3.2]{B}, and the $15$ lines of $\cR\cup\cC\cup\cD$ have a common sum $S$ and a common product $P$
+when the entries are finite and non-zero. The anti-diagonal is the line $\{k_1=0\}$ of $\cK_1$; it has sum $S$ if and
+only if $2U=O$ or $x(U)=b/2$, and product $P$ if and only if $V+W=U$ or $x(U)+x(V+W)=b$
+\cite[Proposition~3.3]{B}. With rational data, the squares in which a line of $\cK_1$, $\cK_2$ or $\cK_3$ has both
+are, up to the symmetries, the squares $M_{t,V}$ of \cite{B}, and these never have all entries of one sign
+\cite[Proposition~4.3, Remark~4.4, Theorem~B]{B}. The data are \emph{rational} if $b\in\Q$ and
+$U,V,W\in E_b(\Q)$.
+
+We write $H(X)=x(X)-b$ and $Y(X)=2y(X)+(1-b)x(X)-b$ for $X\in E_b$, so that $x(X)=\wp(z)-\wp(\tau)$,
+$H(X)=\wp(z)-\wp(2\tau)$ and $Y(X)=\wp'(z)$ when $z$ represents $X$. The addition formula for $\zeta$ gives, for a
+function $\alpha(h)=\zeta^*(z_0+h\tau)$ and the point $X_h$ represented by $z_0+h\tau$,
+\begin{equation}\label{eq:second}
+\alpha(h+1)+\alpha(h-1)-2\alpha(h)=\frac{Y(X_h)}{x(X_h)},\qquad
+\alpha(h+2)+\alpha(h-2)-2\alpha(h)=\frac{Y(X_h)}{H(X_h)} .
+\end{equation}
+
+\subsection{Rational entries force rational data}
+Question (2) of \cite{B} asks whether an elliptic square can have rational entries when $b$ or the points are not
+rational. It cannot.
+
+\begin{proposition}\label{prop:rational}
+Let $b\in\C$ with $b(b^2-11b-1)\ne0$ and $U,V,W\in E_b(\C)$ be such that the entries of $M(U,V,W)$ are finite and
+non-zero. If $\lambda M(U,V,W)$ has $25$ rational entries for some non-zero $\lambda\in\C$, then $b\in\Q$,
+$\lambda\in\Q$ and $U,V,W\in E_b(\Q)$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1.} On a line $\{k_m=h\}$ the other two coordinates take every value once, so by \eqref{eq:wave5} the sum
+of its entries is $5\alpha_m(h)$ plus a constant. Hence $\lambda(\alpha_m(h)-\alpha_m(h'))\in\Q$ for all $m,h,h'$.
+Fix $m$ and let $X_h$ be the point of index $h$ of the corresponding wave: $U+hT$, $V+hT$ or $W+hT$. By
+\eqref{eq:second} the numbers $g_h=Y(X_h)/x(X_h)$ and $f_h=Y(X_h)/H(X_h)$ satisfy $\lambda g_h,\lambda f_h\in\Q$.
+Recall that $X_h$ is not a multiple of $T$, so $x(X_h)\ne0$ and $H(X_h)\ne0$.
+
+\emph{Step 2.} If $Y(X_h)\ne0$, then $\xi_h:=x(X_h)/b=f_h/(f_h-g_h)$ is rational. The equation of the curve is
+$Y^2=4x^3-4bx^2+((1-b)x-b)^2$, so
+\[(\lambda g_h)^2=\lambda^2\bigl(1-\tfrac1{\xi_h}\bigr)^2+\lambda^2b\,\bigl(4\xi_h-6+\tfrac2{\xi_h}\bigr)+\lambda^2b^2 .\]
+This is a linear equation with rational coefficients in the three unknowns $\lambda^2$, $\lambda^2b$,
+$\lambda^2b^2$. A combination $A(1-1/\xi)^2+B(4\xi-6+2/\xi)+C$ that vanishes for four distinct non-zero values
+of $\xi$ vanishes identically, since $\xi^2$ times it is a polynomial of degree at most $3$; then $B=0$, $A=0$,
+$C=0$. So four distinct values of $\xi_h$ determine the three unknowns, which are therefore rational, and
+$b\in\Q$.
+
+\emph{Step 3.} Four distinct values exist. The points $X_h$ and $X_{h'}$ of one wave have the same abscissa only if
+$h=h'$ or $X_h=-X_{h'}$, and $Y(X_h)=0$ only if $2X_h=O$. So if $2U\notin\langle T\rangle$ the wave of $U$ gives
+five distinct values, with $Y\ne0$. The same holds for $V$ and $W$. Otherwise $U=Z_1+eT$, $V=Z_2+e'T$,
+$W=Z_3+e''T$ with points $Z_1,Z_2,Z_3$ of order $2$. They are pairwise distinct, because $U+V$, $U+W$ and $V+W$ are
+not multiples of $T$ (an entry would vanish or be infinite). The six numbers $x(Z_m\pm T)$, $x(Z_m\pm2T)$,
+$m=1,2,3$, are then pairwise distinct and belong to points with $Y\ne0$.
+
+\emph{Step 4.} Now $b\in\Q$ and $\lambda^2\in\Q$. For every $h$ with $Y(X_h)\ne0$, $x(X_h)=b\xi_h$ and
+$\lambda Y(X_h)=\lambda g_hx(X_h)$ are rational. Each wave has at least four such $h$. If $\lambda\notin\Q$, the
+non-trivial automorphism of $\Q(\lambda)$ fixes $x(X_h)$ and changes the sign of $Y(X_h)$, so it maps $X_h$ to
+$-X_h$. Applying it to $X_{h'}=X_h+(h'-h)T$ for two such indices $h\ne h'$ gives $-X_{h'}=-X_h+(h'-h)T$, hence
+$2(h'-h)T=O$, which is false. So $\lambda\in\Q$, the points $X_h$ are rational, and so are $U$, $V$, $W$.
+\end{proof}
+
+\begin{corollary}\label{cor:line}
+A square of distinct positive integers is not a scalar multiple of an elliptic square $M(U,V,W)$, for any
+$b\in\C$ and $U,V,W\in E_b(\C)$, in which a line of $\cK_1$, $\cK_2$ or $\cK_3$ has the sum $S$ and the product $P$
+of the rows. An integer square with non-zero entries that is a multiple of an elliptic square has rational data.
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{prop:rational} the data are rational. By \cite[Remark~4.4 and Proposition~4.3]{B} the square is
+then, up to a permutation of the cells, a square $M_{t,V}$, and by \cite[Theorem~B]{B} its entries do not all have
+the same sign.
+\end{proof}
+
+\subsection{Second diagonals that are not lines}
+Question (1) of \cite{B} concerns the arrangements of an elliptic square in which the second diagonal is not a
+line. Take the rows and columns of the square among the lines of two of the classes $\cR,\cC,\cD$ and a line $\ell$
+of the third class as main diagonal. A set of five cells can be the second diagonal exactly when, in an order of the
+rows and columns that puts $\ell$ on the main diagonal, it is the graph of an involution with exactly one fixed
+point.
+
+\begin{lemma}\label{lem:orbit}
+For each $\ell$ there are $15$ such sets. Five are lines, of $\cK_1$, $\cK_2$ or $\cK_3$, and ten are not. So there
+are $225$ pairs $(\ell,\text{second diagonal})$, of which $150$ have a second diagonal that is not a line. The
+affine maps of $(\Z/5)^2$ that preserve the set $\{\cR,\cC,\cD\}$ form a group of order $600$, they map elliptic
+squares of $E_b$ to multiples of elliptic squares of $E_b$ or of $E_{-1/b}$, and they permute these $150$ pairs
+transitively.
+\end{lemma}
+\begin{proof}
+The linear maps that permute the three directions of $\cR,\cC,\cD$ form a group of order $24$: six permutations of
+the coordinates $(k_1,k_2,k_3)$ times four scalars. With the translations this gives $600$ maps. Translations and
+permutations of the coordinates act on elliptic squares by \cite[Remark~4.4]{B}; the scalar $-1$ maps $M(U,V,W)$ to
+$-M(-U,-V,-W)$ because $\Phi$ is odd; the scalar $2$ replaces $T$ by $2T$, which corresponds to the isomorphism
+$E_b\cong E_{-1/b}$ of \cite[Section~6]{B}.
+
+The group is transitive on the $15$ lines of $\cR\cup\cC\cup\cD$, so let $\ell=\{i=j\}$, with rows and columns as
+printed. A second diagonal is the graph of one of the $15$ involutions of $\Z/5$ with one fixed point. The
+stabiliser of $\ell$ contains the maps $(i,j)\mapsto(ai+c,aj+c)$, which act on these involutions by conjugation by
+$h\mapsto ah+c$. The five reflections $h\mapsto c-h$ form one conjugacy class; their graphs are the lines
+$\{i+j=c\}$ of $\cK_1$. The other ten form one class as well: by a translation the fixed point is $0$, and the two
+remaining involutions $(1\,2)(3\,4)$ and $(1\,3)(2\,4)$ are exchanged by $h\mapsto2h$.
+\end{proof}
+
+So there is one new pair of conditions. We state it for the main diagonal $\{i=j\}$ and the set
+\[\tau_0=\{(0,0),\ (1,3),\ (3,1),\ (2,4),\ (4,2)\},\]
+the graph of $(1\,3)(2\,4)$, on which $(k_1,k_2,k_3)$ takes the values $(0,0,0)$, $(1,0,4)$, $(1,4,0)$, $(4,1,0)$,
+$(4,0,1)$.
+
+\begin{proposition}\label{prop:crooked}
+Let $U,V,W\in E_b$ be such that the entries of $M(U,V,W)$ are finite and non-zero, with common sum $S$ and product
+$P$ of the rows. Then
+\begin{align*}
+\sum_{(i,j)\in\tau_0}M_{ij}-S&=-\Bigl(\frac{Y(V)}{H(V)}+\frac{Y(W)}{H(W)}+\frac{b\,Y(U)}{x(U)\,H(U)}\Bigr),\\
+\frac1P\prod_{(i,j)\in\tau_0}M_{ij}&=\frac{H(U)\,H(V)\,H(W)\,x(V+W)}{x(U)\,H(U+V)\,H(U+W)\,H(V+W)} .
+\end{align*}
+\end{proposition}
+\begin{proof}
+Let $n_m(h)$ be the number of cells of $\tau_0$ with $k_m=h$. By \eqref{eq:wave5} the left-hand sides are
+$\sum_{m,h}(n_m(h)-1)\alpha_m(h)$ and $\prod_{m,h}\varphi_m(h)^{n_m(h)-1}$. For $m=1$ the multiplicities of
+$h=0,1,2,3,4$ are $1,2,0,0,2$, and for $m=2,3$ they are $3,1,0,0,1$. By \eqref{eq:second} with $h=0$,
+\begin{gather*}
+\alpha_1(1)+\alpha_1(4)-\alpha_1(2)-\alpha_1(3)=\frac{Y(U)}{x(U)}-\frac{Y(U)}{H(U)}=-\frac{b\,Y(U)}{x(U)H(U)},\\
+2\alpha_2(0)-\alpha_2(2)-\alpha_2(3)=-\frac{Y(V)}{H(V)},
+\end{gather*}
+and likewise for $W$. For the products, $\sigma^*(z-h\tau)\sigma^*(z+h\tau)/\sigma^*(z)^2$ is a constant times
+$\wp(z)-\wp(h\tau)$. As $\varphi_1(h)=\sigma^*(s-u-h\tau)/\sigma^*(u+h\tau)$ and $s-u$ represents $V+W$,
+\[\frac{\varphi_1(1)\varphi_1(4)}{\varphi_1(0)^2}=\frac{x(V+W)}{x(U)},\qquad
+\frac{\varphi_1(0)^2}{\varphi_1(2)\varphi_1(3)}=\frac{H(U)}{H(V+W)},\]
+so the factor of the first wave is $x(V+W)H(U)/(x(U)H(V+W))$; those of the other two are $H(V)/H(U+W)$ and
+$H(W)/H(U+V)$.
+\end{proof}
+
+\begin{remark}\label{rem:crookedexamples}
+The two formulas were checked in exact arithmetic on $30$ random triples of rational points of $E_{63/5}$. They also account for
+two known squares. The $25$ numbers of the square of sum $3520$ of Table~\ref{tab:near} are also the entries of
+$315\,M(U,V,W)$ on $E_{-8/105}$ for $U=(\frac{8}{15},-\frac{64}{75})$, $V=(-\frac{2}{21},\frac{2}{147})$,
+$W=(-\frac{24}{245},\frac{144}{8575})$, a translate of the data of Table~\ref{tab:data}. For these data the first
+expression is $0$ and the second is $\frac{27753}{29792}$: the main diagonal is $\{i=j\}$, the second diagonal
+$\tau_0$ has the right sum, and $23$ of the $24$ conditions hold. The square of sum $6824$ of \cite[Table~5]{B},
+described there as an elliptic square whose second diagonal is not a line, is, up to the order of its rows and
+columns, $-72\,M(U,V,W)$ on $E_{-385/72}$ with $U=(\frac{385}{16},-\frac{29645}{128})$,
+$V=(\frac{385}{96},-\frac{13475}{384})$, $W=(\frac{385}{432},\frac{13475}{31104})$; the first expression is $0$
+and the second is $\frac{6175}{6534}$, the ratio printed in \cite{B}.
+\end{remark}
+
+The next result shows that the two conditions of Proposition~\ref{prop:crooked} can hold together with positive
+entries. It answers, for real data, the question with which \cite{B} closes.
+
+\begin{proposition}\label{prop:real}
+Let $a=\sqrt{8065}$ and $c=\sqrt{1185}$. The matrix $M=\frac1{64}\bigl(A+aB+cC+\frac{ac}{5}D\bigr)$ with
+{\footnotesize\setlength{\arraycolsep}{2pt}
+\[A=\begin{pmatrix}200&159&-1050&0&691\\159&1610&-1078&-691&0\\-1050&-1078&0&1050&1078\\0&-691&1050&-200&-159\\691&0&1078&-159&-1610\end{pmatrix},\quad
+B=\begin{pmatrix}312&327&336&354&331\\327&350&326&331&326\\336&326&336&336&326\\354&331&336&312&327\\331&326&326&327&350\end{pmatrix},\]
+\[C=\begin{pmatrix}0&11&42&0&-53\\-11&0&-42&53&0\\-42&42&0&-42&42\\0&-53&42&0&11\\53&0&-42&-11&0\end{pmatrix},\quad
+D=\begin{pmatrix}0&-1&0&2&-1\\1&0&2&-1&-2\\0&-2&0&0&2\\-2&1&0&0&1\\1&2&-2&-1&0\end{pmatrix}\]}
+has $25$ distinct positive real entries, all between $432$ and $517$, and each of its five rows, five columns and
+two diagonals has sum $\frac{415}{16}a$ and product $\frac{30984202407375}{128}a$. It is an elliptic square: with
+$b=\frac{735}{16}$ and the points of $E_b$
+\[U=\Bigl(\tfrac{-3395+35a}{64},\tfrac{-31675+175a}{128}\Bigr),\qquad
+V=\Bigl(\tfrac{-8505-231a-217c-7ac}{256},\tfrac{-9152115-92589a-249123c-2877ac}{4096}\Bigr),\]
+and $W$ the conjugate of $V$ under $c\mapsto-c$, the entry in row $r$ and column $r'$ of $M$
+$(r,r'=0,\dots,4)$ is the entry $(\pi(r),\pi(r'))$ of $M(U,V,W)$, where
+$(\pi(0),\dots,\pi(4))=(0,-1,-2,1,2)$. Its main diagonal is the line $\{i=j\}$ and its anti-diagonal is not
+a line.
+\end{proposition}
+\begin{proof}
+Exact computation in $\Q(a,c)$; the script in the repository carries it out.
+\end{proof}
+
+By Proposition~\ref{prop:rational} no multiple of this square has rational entries. By
+Corollary~\ref{cor:line} and Lemma~\ref{lem:orbit}, an add-mult square of positive integers that is a multiple of
+an elliptic square, with one of the $15$ lines of $\cR\cup\cC\cup\cD$ as a diagonal, corresponds to rational $b$, $U$, $V$, $W$ with positive entries for which the first expression of
+Proposition~\ref{prop:crooked} is $0$ and the second is $1$. We do not know whether such a solution exists.
+
+\subsection{Infinitely many squares with 23 of 24 conditions}
+\begin{corollary}\label{cor:infinite}
+There are infinitely many pairwise non-proportional squares of $25$ distinct positive integers in which the rows,
+the columns and the main diagonal have the same sum $S$ and the same product $P$ and the anti-diagonal has product
+$P$ but not sum $S$; and infinitely many in which the anti-diagonal has sum $S$ but not product $P$.
+\end{corollary}
+\begin{proof}
+This follows from \cite[Theorem~3.2 and Proposition~3.3]{B} as in the proof of Theorem~\ref{thm:seven}(b); positive
+examples of both kinds are in \cite[Section~7]{B}. For the
+first statement take $b=\frac{63}{5}$ and $U$, $V$ from the third row of Table~\ref{tab:data}. The squares
+$M(U,X,U-X)$ have the anti-diagonal product $P$ for every $X$, and their anti-diagonal sum is not $S$ because
+$2U\ne O$ and $x(U)\ne b/2$. The point $V$ has infinite order, so the points $(2m+1)V$ are dense in the component
+of $V$ in $E_b(\R)$, and those close to $V$ give distinct entries of one sign. For the second statement take
+$b=-\frac{48}{55}$ and $U$, $V$, $W$ from the last row: the squares $M(U,X,W)$ have the anti-diagonal sum $S$, and
+its product is $P$ only if $X+W=\pm U$; again $V$ has infinite order. In both cases two entries with different
+poles have a non-constant quotient, so the squares are proportional to a given one for finitely many $X$ only.
+\end{proof}
+
+\section{Horner's construction on pair designs}\label{sec:pairs}
+In Horner's squares of orders $8$ and $9$ every entry is a product $x_ax_b$ of two numbers taken from two disjoint
+sets of $n$ symbols, and every row, every column and both diagonals contain each of the $2n$ symbols once. So the
+line products are automatic, and the values are chosen so that the line sums agree. This requires a pair of
+orthogonal diagonal Latin squares, and there is no pair of orthogonal Latin squares of order $6$ \cite{T}. The
+natural generalisation drops the splitting of the symbols into two sets.
+
+A \emph{pair design of order $n$} is an $n\times n$ array whose cells are $n^2$ distinct unordered pairs of
+elements of a set $V$ of $2n$ symbols, such that every row, every column and both diagonals contain every symbol
+exactly once. Without the diagonals this is a Howell design $H(n,2n)$; these exist for $n=6$ \cite{St}. For
+$x:V\to\C$ the array with entry $x_ax_b$ in the cell $\{a,b\}$ has the same product $\prod_vx_v$ on all $2n+2$
+lines, and the sum of the line $l$ is the quadratic form $q_l(x)=\sum_{\{a,b\}\in l}x_ax_b$. Since
+\[q_l(x+s)=q_l(x)+s\sum_vx_v+ns^2\]
+for a constant $s$ added to every $x_v$, the conditions $q_l=q_{l'}$ are unchanged by a shift; one solution gives a
+line of solutions, and positivity costs nothing. There are $2n+1$ equations with one linear relation, so $2n$
+conditions, on $2n-2$ parameters. A variant uses $2n-1$ symbols, one of which occurs twice on every line and the
+others once; exactly one cell is $\{v,v\}$, and there are $2n-3$ parameters. With $n^2$ distinct cells there is no
+other type of array of pairs in which every line carries the same multiset of symbols: a symbol met $e$ times on
+every line fills $ne$ places, and $m$ symbols give it at most $m+1$, so $e=2$ forces $m=2n-1$ and $e\ge3$ is
+impossible.
+
+\begin{theorem}[computation]\label{thm:pairs}
+\begin{enumerate}
+\item[(a)] Up to permutations of the symbols and the symmetries of the square that preserve its $14$ lines, there
+are exactly four pair designs of order $6$, and exactly four arrays of the variant with $11$ symbols. On none of
+these eight is there a real $x$ for which the $36$ entries $x_ax_b$ are distinct and the $14$ line sums are equal.
+\item[(b)] Up to the same equivalence there are exactly two pair designs of order $5$, one of them formed by a pair of
+orthogonal diagonal Latin squares, and exactly five arrays of the variant with $9$ symbols. On none of these seven is there a complex $x$ for
+which the $25$ entries are distinct and the $12$ line sums are equal.
+\end{enumerate}
+So this construction gives no additive-multiplicative magic square of order $5$ or $6$.
+\end{theorem}
+
+\noindent\emph{Method.} The designs of order $6$ were enumerated by two independent exhaustive programs, which agree,
+and they are the designs numbered $2711$, $2739$, $2786$ and $2799$ in Soicher's list of the $2\,799$ SOMA$(2,6)$s, that is, Howell
+designs $H(6,12)$ \cite{So}, the only ones in that list with two admissible diagonals. The designs of order $5$ were
+enumerated likewise. For each design the ideal generated by the differences of the line sums was treated with
+Gr\"obner bases over $\Q$ in Singular \cite{Sing}. On seven of the eight arrays of order $6$, and on all seven of
+order $5$, the result is that every solution has $x_a=x_c$ for two symbols $a,c$ that share a neighbour $b$, so
+that the entries $x_ax_b$ and $x_cx_b$ coincide. At order $6$ this is certified by the membership of a power of a
+product of such differences in the ideal, and at order $5$ by a decomposition of the solution set into components,
+each containing such a difference, with a radical-membership test. On the remaining design of order $6$, shown in Table~\ref{tab:d6a}, the certificates show that a
+solution with distinct entries satisfies the three linear relations $x_3+x_9=x_4+x_6$, $x_1+x_2=x_8+x_{11}$,
+$x_0+x_7=x_5+x_{10}$ and three binary quadratic relations whose discriminants are $2$ times a square. So there is no
+rational solution with distinct entries. Over $\R$ these relations say that each of the three quadruples has the form
+$m+h$, $m-h$, $m+kh$, $m-kh$ with $k=3+2\sqrt2$ or $k=3-2\sqrt2$. Of the eight choices of the three values of $k$,
+six force $h_ih_j=0$ for all $i\ne j$, which repeats entries. The other two, conjugate over $\Q(\sqrt2)$, lead to a
+quadratic equation in $(1/h_1,1/h_2,1/h_3)$ whose form is positive definite in one case and negative definite in the
+other, so they have no real solution. The enumeration programs, the designs, the Singular input and output and an
+exact check of this last step are in the repository.
+
+\begin{table}[ht]
+\small
+\[\begin{array}{cccccc}
+0\ 1&2\ 3&4\ 5&6\ 7&8\ 9&10\ 11\\
+2\ 4&5\ 6&8\ 10&0\ 11&3\ 7&1\ 9\\
+6\ 10&7\ 8&9\ 11&1\ 4&0\ 2&3\ 5\\
+7\ 9&1\ 10&2\ 6&3\ 8&5\ 11&0\ 4\\
+3\ 11&0\ 9&1\ 7&2\ 5&4\ 10&6\ 8\\
+5\ 8&4\ 11&0\ 3&9\ 10&1\ 6&2\ 7
+\end{array}\]
+\caption{A pair design of order $6$ on the symbols $0,\dots,11$: every row, every column and both diagonals
+contain each symbol once. It is the only one of the four on which the line sums of the products $x_ax_b$ can agree
+with $36$ distinct entries, and then only for non-real $x$.}
+\label{tab:d6a}
+\end{table}
+
+\begin{remark}
+For order $5$ the array of products of pairs of ten letters in \cite{A} is the first of the two pair designs,
+written with a pandiagonal pair of orthogonal Latin squares. Without the two diagonals the count changes: there are then as many
+conditions as parameters, and numerically most of the $2\,799$ Howell designs $H(6,12)$ carry real solutions with
+$36$ distinct entries, which give semi-magic squares. We found no rational one.
+\end{remark}
+
+\subsection*{Data and programs}
+The repository named in the introduction contains the squares of orders $7$, $5$ and $6$ mentioned above, the complete lists of
+semi-magic squares of order $5$ up to $1\,200$ and of order $6$ up to $225$, the elliptic data, the pair designs
+with the Singular files, the search and enumeration programs, and a script that rebuilds every square of this paper
+from its parameters and checks it, the tables and the explicit data in exact arithmetic.
+
+\subsection*{Acknowledgements}
+Sections~\ref{sec:seven} and \ref{sec:five} start from the note of J.~Bellver-Arnau \cite{B}. The squares
+and bounds of L.~Morgenstern and J.~Ticozzelli, and the pages of C.~Boyer \cite{Bo} on which they are collected,
+were the reference for Section~\ref{sec:search}. This work was carried out with extensive use of frontier AI models,
+among them Anthropic's Claude and OpenAI's Codex, for derivations, computation and drafting, and of our own programs,
+written for this project. The author takes full responsibility for its content.
+
+\begin{thebibliography}{99}
+\bibitem{A} Aleksandr, answer to question 5108781, \emph{Mathematics Stack Exchange}, 23 October 2026 (edited 26 November 2026),
+\url{https://math.stackexchange.com/a/5152654}.
+\bibitem{ACW} S. Adriaensen, B. Csajb\'ok and Zs. Weiner, On equidistributed directions in finite affine planes,
+arXiv:2609.40023, 2026.
+\bibitem{B} J. Bellver-Arnau, An explicit infinite family of $5\times5$ additive-multiplicative magic squares over
+$\Z$, note of 24 December 2026, \url{https://github.com/jesusbellver/add-mult-magic-squares-5x5}.
+\bibitem{Bo} C. Boyer, \emph{Multimagic squares}, \url{http://www.multimagie.com/English/SmallestAddMult.htm},
+\url{http://www.multimagie.com/English/Enigmas.htm}, \url{http://www.multimagie.com/English/Multiplicative8_9.htm}
+and \url{http://www.multimagie.com/English/AddMult10_.htm}, with the Excel files linked there, read in December 2026.
+\bibitem{CL} J. Cilleruelo and F. Luca, On multiplicative magic squares, \emph{Electron. J. Combin.} 17 (2010),
+\#N8.
+\bibitem{H} W. W. Horner, Addition-multiplication magic squares, \emph{Scripta Math.} 18 (1952), 300--303;
+Addition-multiplication magic square of order 8, \emph{Scripta Math.} 21 (1955), 23--27.
+\bibitem{K} D. S. Kubert, Universal bounds on the torsion of elliptic curves, \emph{Proc. London Math. Soc.} (3)
+33 (1976), 193--237.
+\bibitem{Ma} B. Mazur, Modular curves and the Eisenstein ideal, \emph{Publ. Math. IH\'ES} 47 (1977), 33--186.
+\bibitem{Sing} W. Decker, G.-M. Greuel, G. Pfister and H. Sch\"onemann, \emph{Singular 4-4-1, a computer algebra
+system for polynomial computations}, \url{https://www.singular.uni-kl.de}.
+\bibitem{So} L. H. Soicher, \emph{SOMA update}, \url{https://webspace.maths.qmul.ac.uk/l.h.soicher/soma/}.
+\bibitem{St} D. R. Stinson, The existence of Howell designs of odd side, \emph{J. Combin. Theory Ser. A} 32 (1982),
+53--65; B. A. Anderson, P. J. Schellenberg and D. R. Stinson, The existence of Howell designs of even side,
+\emph{J. Combin. Theory Ser. A} 36 (1984), 23--55.
+\bibitem{T} G. Tarry, Le probl\`eme des 36 officiers, \emph{C. R. Assoc. Fran\c{c}. Avanc. Sci.} 1 (1900),
+122--123; 2 (1901), 170--203.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,983 @@
+{
+ "description": "Squares of distinct positive integers whose rows, columns and main diagonal have sum S and product P and whose anti-diagonal fails exactly one condition (order 5: 23 of 24 conditions; order 6: 27 of 28). Order 5: all such squares with entries at most 1200. 'published' lists earlier publication where known.",
+ "squares": [
+  {
+   "id": "5.1",
+   "order": 5,
+   "S": 1870,
+   "P": 5626217887290,
+   "P_factorised": "2 * 3^6 * 5 * 7^2 * 11^2 * 13 * 17 * 19 * 31",
+   "max": 594,
+   "gcd": 1,
+   "primitive": true,
+   "multiple_of": null,
+   "grid": [
+    [
+     209,
+     357,
+     341,
+     585,
+     378
+    ],
+    [
+     385,
+     351,
+     594,
+     323,
+     217
+    ],
+    [
+     306,
+     589,
+     315,
+     231,
+     429
+    ],
+    [
+     567,
+     363,
+     221,
+     434,
+     285
+    ],
+    [
+     403,
+     210,
+     399,
+     297,
+     561
+    ]
+   ],
+   "passes": 23,
+   "of": 24,
+   "failing": {
+    "line": "anti-diagonal",
+    "kind": "sum",
+    "value": 1782,
+    "difference": -88
+   },
+   "published": [
+    {
+     "source": "Boyer page SmallestAddMult.htm (Last-Modified 15 Dec 2026)",
+     "label": "5x5 S=1870 max=594",
+     "who": "J. Ticozzelli",
+     "date": "Dec. 2026",
+     "public_gcd": 1,
+     "public_max": 594,
+     "same_rows_and_columns": true
+    },
+    {
+     "source": "Boyer AddMult5x5Search.xlsx (Last-Modified 14 Dec 2026)",
+     "label": "#9",
+     "who": "Joris Ticozzelli, Switzerland",
+     "date": "2026-12-04 (Excel date cell)",
+     "public_gcd": 1,
+     "public_max": 594,
+     "same_rows_and_columns": true
+    },
+    {
+     "source": "Bellver-Arnau note (GitHub, 24 Dec 2026), Tables 4-5",
+     "label": "S=1870",
+     "who": "Ticozzelli, 2026",
+     "date": "note dated by its repository: 24 Dec. 2026",
+     "public_gcd": 1,
+     "public_max": 594,
+     "same_rows_and_columns": true
+    }
+   ]
+  },
+  {
+   "id": "5.2",
+   "order": 5,
+   "S": 3531,
+   "P": 161978382720000,
+   "P_factorised": "2^10 * 3^4 * 5^4 * 7^2 * 11^2 * 17 * 31",
+   "max": 880,
+   "gcd": 1,
+   "primitive": true,
+   "multiple_of": null,
+   "grid": [
+    [
+     495,
+     672,
+     850,
+     770,
+     744
+    ],
+    [
+     800,
+     868,
+     693,
+     510,
+     660
+    ],
+    [
+     682,
+     765,
+     700,
+     880,
+     504
+    ],
+    [
+     714,
+     726,
+     496,
+     720,
+     875
+    ],
+    [
+     840,
+     500,
+     792,
+     651,
+     748
+    ]
+   ],
+   "passes": 23,
+   "of": 24,
+   "failing": {
+    "line": "anti-diagonal",
+    "kind": "sum",
+    "value": 3520,
+    "difference": -11
+   },
+   "published": []
+  },
+  {
+   "id": "5.3",
+   "order": 5,
+   "S": 2522,
+   "P": 12936851313750,
+   "P_factorised": "2 * 3^7 * 5^4 * 7^2 * 13 * 17 * 19 * 23",
+   "max": 897,
+   "gcd": 1,
+   "primitive": true,
+   "multiple_of": null,
+   "grid": [
+    [
+     105,
+     414,
+     675,
+     665,
+     663
+    ],
+    [
+     425,
+     819,
+     798,
+     135,
+     345
+    ],
+    [
+     741,
+     765,
+     575,
+     315,
+     126
+    ],
+    [
+     621,
+     399,
+     117,
+     510,
+     875
+    ],
+    [
+     630,
+     125,
+     357,
+     897,
+     513
+    ]
+   ],
+   "passes": 23,
+   "of": 24,
+   "failing": {
+    "line": "anti-diagonal",
+    "kind": "sum",
+    "value": 2402,
+    "difference": -120
+   },
+   "published": [
+    {
+     "source": "Boyer page SmallestAddMult.htm (Last-Modified 15 Dec 2026)",
+     "label": "5x5 S=2522 max=897",
+     "who": "L. Morgenstern",
+     "date": "Sept. 2024",
+     "public_gcd": 1,
+     "public_max": 897,
+     "same_rows_and_columns": true
+    },
+    {
+     "source": "Boyer AddMult5x5Search.xlsx (Last-Modified 14 Dec 2026)",
+     "label": "#6",
+     "who": "Lee Morgenstern, USA",
+     "date": "2024-09-20 (Excel date cell)",
+     "public_gcd": 1,
+     "public_max": 897,
+     "same_rows_and_columns": true
+    },
+    {
+     "source": "Bellver-Arnau note (GitHub, 24 Dec 2026), Tables 4-5",
+     "label": "S=2522",
+     "who": "Morgenstern, 2024",
+     "date": "note dated by its repository: 24 Dec. 2026",
+     "public_gcd": 1,
+     "public_max": 897,
+     "same_rows_and_columns": true
+    }
+   ]
+  },
+  {
+   "id": "5.4a",
+   "order": 5,
+   "S": 3520,
+   "P": 155467896756480,
+   "P_factorised": "2^8 * 3^7 * 5 * 7^2 * 11^2 * 17 * 19 * 29",
+   "max": 957,
+   "gcd": 1,
+   "primitive": true,
+   "multiple_of": null,
+   "grid": [
+    [
+     493,
+     684,
+     672,
+     945,
+     726
+    ],
+    [
+     720,
+     693,
+     957,
+     646,
+     504
+    ],
+    [
+     627,
+     952,
+     630,
+     528,
+     783
+    ],
+    [
+     924,
+     696,
+     513,
+     792,
+     595
+    ],
+    [
+     756,
+     495,
+     748,
+     609,
+     912
+    ]
+   ],
+   "passes": 23,
+   "of": 24,
+   "failing": {
+    "line": "anti-diagonal",
+    "kind": "sum",
+    "value": 3454,
+    "difference": -66
+   },
+   "published": []
+  },
+  {
+   "id": "5.4b",
+   "order": 5,
+   "S": 3520,
+   "P": 155467896756480,
+   "P_factorised": "2^8 * 3^7 * 5 * 7^2 * 11^2 * 17 * 19 * 29",
+   "max": 957,
+   "gcd": 1,
+   "primitive": true,
+   "multiple_of": null,
+   "grid": [
+    [
+     528,
+     609,
+     646,
+     945,
+     792
+    ],
+    [
+     627,
+     756,
+     720,
+     493,
+     924
+    ],
+    [
+     630,
+     748,
+     957,
+     672,
+     513
+    ],
+    [
+     952,
+     495,
+     693,
+     684,
+     696
+    ],
+    [
+     783,
+     912,
+     504,
+     726,
+     595
+    ]
+   ],
+   "passes": 23,
+   "of": 24,
+   "failing": {
+    "line": "anti-diagonal",
+    "kind": "product",
+    "value": 144827488543320,
+    "ratio_to_P": "27753/29792"
+   },
+   "published": []
+  },
+  {
+   "id": "5.5",
+   "order": 5,
+   "S": 2652,
+   "P": 23090920352500,
+   "P_factorised": "2^2 * 5^4 * 7^3 * 11^2 * 13 * 17 * 19 * 53",
+   "max": 1007,
+   "gcd": 1,
+   "primitive": true,
+   "multiple_of": null,
+   "grid": [
+    [
+     209,
+     425,
+     455,
+     980,
+     583
+    ],
+    [
+     500,
+     539,
+     1007,
+     385,
+     221
+    ],
+    [
+     371,
+     1001,
+     340,
+     275,
+     665
+    ],
+    [
+     935,
+     475,
+     245,
+     689,
+     308
+    ],
+    [
+     637,
+     212,
+     605,
+     323,
+     875
+    ]
+   ],
+   "passes": 23,
+   "of": 24,
+   "failing": {
+    "line": "anti-diagonal",
+    "kind": "sum",
+    "value": 2420,
+    "difference": -232
+   },
+   "published": []
+  },
+  {
+   "id": "5.6",
+   "order": 5,
+   "S": 2898,
+   "P": 26093025280000,
+   "P_factorised": "2^14 * 5^4 * 7^3 * 17 * 19 * 23",
+   "max": 1064,
+   "gcd": 1,
+   "primitive": true,
+   "multiple_of": null,
+   "grid": [
+    [
+     128,
+     782,
+     448,
+     875,
+     665
+    ],
+    [
+     833,
+     500,
+     380,
+     161,
+     1024
+    ],
+    [
+     437,
+     160,
+     980,
+     896,
+     425
+    ],
+    [
+     800,
+     392,
+     920,
+     646,
+     140
+    ],
+    [
+     700,
+     1064,
+     170,
+     320,
+     644
+    ]
+   ],
+   "passes": 23,
+   "of": 24,
+   "failing": {
+    "line": "anti-diagonal",
+    "kind": "product",
+    "value": 28791063280000,
+    "ratio_to_P": "2401/2176"
+   },
+   "published": []
+  },
+  {
+   "id": "5.7",
+   "order": 5,
+   "S": 3740,
+   "P": 180038972393280,
+   "P_factorised": "2^6 * 3^6 * 5 * 7^2 * 11^2 * 13 * 17 * 19 * 31",
+   "max": 1188,
+   "gcd": 2,
+   "primitive": false,
+   "multiple_of": {
+    "id": "5.1",
+    "factor": 2
+   },
+   "grid": [
+    [
+     418,
+     714,
+     682,
+     1170,
+     756
+    ],
+    [
+     770,
+     702,
+     1188,
+     646,
+     434
+    ],
+    [
+     612,
+     1178,
+     630,
+     462,
+     858
+    ],
+    [
+     1134,
+     726,
+     442,
+     868,
+     570
+    ],
+    [
+     806,
+     420,
+     798,
+     594,
+     1122
+    ]
+   ],
+   "passes": 23,
+   "of": 24,
+   "failing": {
+    "line": "anti-diagonal",
+    "kind": "sum",
+    "value": 3564,
+    "difference": -176
+   },
+   "published": [
+    {
+     "source": "Boyer page SmallestAddMult.htm (Last-Modified 15 Dec 2026)",
+     "label": "5x5 S=1870 max=594",
+     "who": "J. Ticozzelli",
+     "date": "Dec. 2026",
+     "public_gcd": 1,
+     "public_max": 594,
+     "same_rows_and_columns": true
+    },
+    {
+     "source": "Boyer AddMult5x5Search.xlsx (Last-Modified 14 Dec 2026)",
+     "label": "#9",
+     "who": "Joris Ticozzelli, Switzerland",
+     "date": "2026-12-04 (Excel date cell)",
+     "public_gcd": 1,
+     "public_max": 594,
+     "same_rows_and_columns": true
+    },
+    {
+     "source": "Bellver-Arnau note (GitHub, 24 Dec 2026), Tables 4-5",
+     "label": "S=1870",
+     "who": "Ticozzelli, 2026",
+     "date": "note dated by its repository: 24 Dec. 2026",
+     "public_gcd": 1,
+     "public_max": 594,
+     "same_rows_and_columns": true
+    }
+   ]
+  },
+  {
+   "id": "6.1",
+   "order": 6,
+   "S": 694,
+   "P": 451259424000,
+   "P_factorised": "2^8 * 3^4 * 5^3 * 7^2 * 11 * 17 * 19",
+   "max": 240,
+   "gcd": 1,
+   "primitive": true,
+   "multiple_of": null,
+   "grid": [
+    [
+     24,
+     42,
+     110,
+     238,
+     90,
+     190
+    ],
+    [
+     45,
+     204,
+     210,
+     55,
+     152,
+     28
+    ],
+    [
+     68,
+     165,
+     133,
+     18,
+     70,
+     240
+    ],
+    [
+     228,
+     168,
+     85,
+     100,
+     14,
+     99
+    ],
+    [
+     175,
+     95,
+     12,
+     112,
+     198,
+     102
+    ],
+    [
+     154,
+     20,
+     144,
+     171,
+     170,
+     35
+    ]
+   ],
+   "passes": 27,
+   "of": 28,
+   "failing": {
+    "line": "anti-diagonal",
+    "kind": "product",
+    "value": 646447032000,
+    "ratio_to_P": "361/252"
+   },
+   "published": [
+    {
+     "source": "Boyer AddMult6x6Search.xlsx (Last-Modified 14 Dec 2026)",
+     "label": "#3",
+     "who": "Lee Morgenstern, USA",
+     "date": "2023-08-27 (Excel date cell)",
+     "public_gcd": 1,
+     "public_max": 240,
+     "same_rows_and_columns": true
+    },
+    {
+     "source": "Boyer AddMult6x6Search.xlsx (Last-Modified 14 Dec 2026)",
+     "label": "#9",
+     "who": "Chris Patuzzo, UK (same than #3 from Lee Morgenstern, independently found, cells not at the same place)",
+     "date": "2026-09-18 (Excel date cell)",
+     "public_gcd": 1,
+     "public_max": 240,
+     "same_rows_and_columns": true
+    }
+   ]
+  },
+  {
+   "id": "6.2",
+   "order": 6,
+   "S": 577,
+   "P": 118879488000,
+   "P_factorised": "2^11 * 3^6 * 5^3 * 7^2 * 13",
+   "max": 270,
+   "gcd": 1,
+   "primitive": true,
+   "multiple_of": null,
+   "grid": [
+    [
+     15,
+     42,
+     64,
+     210,
+     156,
+     90
+    ],
+    [
+     52,
+     252,
+     28,
+     30,
+     80,
+     135
+    ],
+    [
+     108,
+     96,
+     50,
+     117,
+     10,
+     196
+    ],
+    [
+     128,
+     125,
+     39,
+     84,
+     189,
+     12
+    ],
+    [
+     49,
+     26,
+     270,
+     120,
+     72,
+     40
+    ],
+    [
+     225,
+     36,
+     126,
+     16,
+     70,
+     104
+    ]
+   ],
+   "passes": 27,
+   "of": 28,
+   "failing": {
+    "line": "anti-diagonal",
+    "kind": "product",
+    "value": 192193560000,
+    "ratio_to_P": "2535/1568"
+   },
+   "published": [
+    {
+     "source": "Boyer page SmallestAddMult.htm (Last-Modified 15 Dec 2026)",
+     "label": "6x6 S=577 max=270",
+     "who": "K. Boonsiriseth, C.J. Quines, S. Raphael",
+     "date": "May 2023",
+     "public_gcd": 1,
+     "public_max": 270,
+     "same_rows_and_columns": true
+    },
+    {
+     "source": "Boyer AddMult6x6Search.xlsx (Last-Modified 14 Dec 2026)",
+     "label": "#2",
+     "who": "Krit Boonsiriseth, CJ Quines, Steven Raphael, USA",
+     "date": "2023-05-16 (Excel date cell)",
+     "public_gcd": 1,
+     "public_max": 270,
+     "same_rows_and_columns": true
+    }
+   ]
+  },
+  {
+   "id": "6.3",
+   "order": 6,
+   "S": 684,
+   "P": 396264960000,
+   "P_factorised": "2^12 * 3^5 * 5^4 * 7^2 * 13",
+   "max": 300,
+   "gcd": 1,
+   "primitive": true,
+   "multiple_of": null,
+   "grid": [
+    [
+     20,
+     42,
+     108,
+     210,
+     200,
+     104
+    ],
+    [
+     128,
+     45,
+     300,
+     78,
+     105,
+     28
+    ],
+    [
+     75,
+     192,
+     91,
+     50,
+     24,
+     252
+    ],
+    [
+     54,
+     280,
+     100,
+     168,
+     52,
+     30
+    ],
+    [
+     147,
+     65,
+     64,
+     18,
+     240,
+     150
+    ],
+    [
+     260,
+     60,
+     21,
+     160,
+     63,
+     120
+    ]
+   ],
+   "passes": 27,
+   "of": 28,
+   "failing": {
+    "line": "anti-diagonal",
+    "kind": "product",
+    "value": 922740000000,
+    "ratio_to_P": "21125/9072"
+   },
+   "published": [
+    {
+     "source": "Boyer AddMult6x6Search.xlsx (Last-Modified 14 Dec 2026)",
+     "label": "#8",
+     "who": "Marcos \u00c1lvarez, Spain",
+     "date": "2026-09-06 (Excel date cell)",
+     "public_gcd": 1,
+     "public_max": 300,
+     "same_rows_and_columns": true
+    },
+    {
+     "source": "Boyer AddMult6x6Search.xlsx (Last-Modified 14 Dec 2026)",
+     "label": "#11",
+     "who": "Michael Yee, USA (same than #6 from Marcos \u00c1lvarez, independently found, cells not at the same place)",
+     "date": "2026-10-16 (Excel date cell)",
+     "public_gcd": 1,
+     "public_max": 300,
+     "same_rows_and_columns": true
+    }
+   ]
+  },
+  {
+   "id": "6.4",
+   "order": 6,
+   "S": 632,
+   "P": 158505984000,
+   "P_factorised": "2^13 * 3^5 * 5^3 * 7^2 * 13",
+   "max": 320,
+   "gcd": 1,
+   "primitive": true,
+   "multiple_of": null,
+   "grid": [
+    [
+     24,
+     27,
+     160,
+     260,
+     56,
+     105
+    ],
+    [
+     192,
+     35,
+     13,
+     140,
+     72,
+     180
+    ],
+    [
+     147,
+     78,
+     240,
+     120,
+     32,
+     15
+    ],
+    [
+     30,
+     60,
+     40,
+     42,
+     252,
+     208
+    ],
+    [
+     200,
+     112,
+     81,
+     16,
+     195,
+     28
+    ],
+    [
+     39,
+     320,
+     98,
+     54,
+     25,
+     96
+    ]
+   ],
+   "passes": 27,
+   "of": 28,
+   "failing": {
+    "line": "anti-diagonal",
+    "kind": "sum",
+    "value": 488,
+    "difference": -144
+   },
+   "published": [
+    {
+     "source": "Boyer page SmallestAddMult.htm (Last-Modified 15 Dec 2026)",
+     "label": "6x6 S=632 max=320",
+     "who": "K. Boonsiriseth, C.J. Quines, S. Raphael",
+     "date": "May 2023",
+     "public_gcd": 1,
+     "public_max": 320,
+     "same_rows_and_columns": true
+    },
+    {
+     "source": "Boyer AddMult6x6Search.xlsx (Last-Modified 14 Dec 2026)",
+     "label": "#1",
+     "who": "Krit Boonsiriseth, CJ Quines, Steven Raphael, USA",
+     "date": "2023-05-16 (Excel date cell)",
+     "public_gcd": 1,
+     "public_max": 320,
+     "same_rows_and_columns": true
+    },
+    {
+     "source": "Boyer AddMult6x6Search.xlsx (Last-Modified 14 Dec 2026)",
+     "label": "#12",
+     "who": "Chris Patuzzo, UK (same than #1 from Krit Boonsiriseth, CJ Quines, Steven Raphael, independently found, cells not at the same place)",
+     "date": "2026-12-11 (Excel date cell)",
+     "public_gcd": 1,
+     "public_max": 320,
+     "same_rows_and_columns": true
+    }
+   ]
+  },
+  {
+   "id": "6.5",
+   "order": 6,
+   "S": 1244,
+   "P": 9601804800000,
+   "P_factorised": "2^12 * 3^7 * 5^5 * 7^3",
+   "max": 600,
+   "gcd": 1,
+   "primitive": true,
+   "multiple_of": null,
+   "grid": [
+    [
+     24,
+     84,
+     144,
+     225,
+     392,
+     375
+    ],
+    [
+     147,
+     270,
+     600,
+     100,
+     64,
+     63
+    ],
+    [
+     288,
+     135,
+     175,
+     16,
+     420,
+     210
+    ],
+    [
+     500,
+     160,
+     49,
+     252,
+     243,
+     40
+    ],
+    [
+     105,
+     560,
+     60,
+     336,
+     75,
+     108
+    ],
+    [
+     180,
+     35,
+     216,
+     315,
+     50,
+     448
+    ]
+   ],
+   "passes": 27,
+   "of": 28,
+   "failing": {
+    "line": "anti-diagonal",
+    "kind": "product",
+    "value": 1896652800000,
+    "ratio_to_P": "16/81"
+   },
+   "published": []
+  }
+ ]
+}
