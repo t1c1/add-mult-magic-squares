@@ -108,9 +108,13 @@ def run():
     arrays = lambda text: [[[int(v) for v in row.split(",")] for row in re.findall(r"\[([\d, ]+)\]", block)]
                            for block in re.findall(r"\[\s*((?:\[[\d, ]+\],?\s*)+)\]", text)]
     seven = arrays(page.split("const SEVEN =")[1].split("const FIVE =")[0])
-    five = arrays(page.split("const FIVE =")[1].split("const group =")[0])
-    check("Paper: the squares on the page docs/index.html and on its share card are Table 1 and the six squares "
-          "of Table 3", seven == [grid] and five == TABLE3 and card == [x for row in grid for x in row])
+    five = arrays(page.split("const FIVE =")[1].split("const SIX =")[0])
+    six = arrays(page.split("const SIX =")[1].split("const group =")[0])
+    new6 = [q["grid"] for q in load("near_miss_squares.json")["squares"] if q["order"] == 6 and "found_by" in q]
+    check("Paper: the squares on the page docs/index.html and on its share card are Table 1, the six squares of "
+          "Table 3 and the new square of order 6 of data/near_miss_squares.json",
+          seven == [grid] and five == TABLE3 and six == new6 and len(new6) == 1
+          and card == [x for row in grid for x in row])
     bad = tex.replace("746640", "746641", 1)
     check("Paper: control, Table 1 with one digit changed is rejected", table1(bad)[0] != sq[0]["grid"])
 

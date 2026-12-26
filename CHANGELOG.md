@@ -1,6 +1,10 @@
 # Changes
 
-## Since version 1.1
+## Since version 1.1.1
+
+- The page also checks the square of order 6 with 27 of the 28 conditions (`data/near_miss_squares.json`, 6.5).
+
+## Version 1.1.1, 26 December 2026
 
 - The page has a picture for shared links (`docs/card.png`, drawn from `docs/card.html`) and a button that copies
   a square as tab-separated rows.

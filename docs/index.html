@@ -120,6 +120,12 @@ sup { font-size: 0.72em; line-height: 0; }
   <div class="square" id="five"></div>
 </section>
 
+<section aria-labelledby="h-six">
+  <h2 id="h-six">Order 6: a square that misses one condition</h2>
+  <p>Order 6 is open as well. This square meets 27 of the 28 conditions: the product of the anti-diagonal is 16/81 of the others. It is not in the paper. It is in the data of the repository, with four squares of the same kind published by others. Found by T. Ciszek in December 2026.</p>
+  <div class="square" id="six"></div>
+</section>
+
 <section aria-labelledby="h-paper">
   <h2 id="h-paper">In the paper</h2>
   <ul class="results">
@@ -156,6 +162,14 @@ const FIVE = [
   { who: "T. Ciszek, December 2026", grid: [[455, 245, 1007, 605, 340], [209, 935, 500, 637, 371], [980, 689, 385, 323, 275], [425, 475, 539, 212, 1001], [583, 308, 221, 875, 665]] },
   { who: "T. Ciszek, December 2026", grid: [[170, 644, 1064, 320, 700], [380, 1024, 500, 161, 833], [920, 140, 392, 646, 800], [448, 665, 782, 875, 128], [980, 425, 160, 896, 437]] }];
 
+const SIX = [
+  [24, 84, 144, 225, 392, 375],
+  [147, 270, 600, 100, 64, 63],
+  [288, 135, 175, 16, 420, 210],
+  [500, 160, 49, 252, 243, 40],
+  [105, 560, 60, 336, 75, 108],
+  [180, 35, 216, 315, 50, 448]];
+
 const group = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
 const gcd = (a, b) => { while (b) [a, b] = [b, a % b]; return a < 0n ? -a : a; };
 const range = (n) => Array.from({ length: n }, (_, i) => i);
@@ -182,8 +196,7 @@ function sevenGroups() {                            // the 8 directions of the p
     ...[5, 2, 3, 4].map((c) => ({ label: "Direction (1, " + c + ")", lines: named(dir(c), (s) => "line " + (s + 1)) }))];
 }
 
-function fiveGroups() {                             // the 12 lines of a magic square of order 5
-  const n = 5;
+function magicLines(n) {                            // the rows, the columns and the two diagonals
   return [{ label: "Lines", lines: [
     ...range(n).map((i) => ({ name: "row " + (i + 1), cells: range(n).map((j) => [i, j]) })),
     ...range(n).map((j) => ({ name: "column " + (j + 1), cells: range(n).map((i) => [i, j]) })),
@@ -306,14 +319,15 @@ mount(document.getElementById("seven"), {
 
 function showFive(k) {
   mount(document.getElementById("five"), {
-    grid: FIVE[k].grid, groups: fiveGroups(), select: 11,
-    sound: (all, entries) => !entries && all[0].every((m) => m.okSum && m.okProd),
-    verdict(all, entries) {
-      const met = all[0].reduce((t, m) => t + m.okSum + m.okProd, 0);
-      return entries + met + " of the 24 conditions hold."
-        + (met === 23 ? " The rows, the columns and the main diagonal have sum S and product P. The anti-diagonal misses one of the two." : "");
-    } });
+    grid: FIVE[k].grid, groups: magicLines(5), select: 11, sound: allHold, verdict: conditions });
 }
+function allHold(all, entries) { return !entries && all[0].every((m) => m.okSum && m.okProd); }
+function conditions(all, entries) {                 // for a square with rows, columns and two diagonals
+  const total = 2 * all[0].length, met = all[0].reduce((t, m) => t + m.okSum + m.okProd, 0);
+  return entries + met + " of the " + total + " conditions hold."
+    + (met === total - 1 ? " The rows, the columns and the main diagonal have sum S and product P. The anti-diagonal misses one of the two." : "");
+}
+mount(document.getElementById("six"), { grid: SIX, groups: magicLines(6), select: 13, sound: allHold, verdict: conditions });
 const pick = document.getElementById("five-pick");
 FIVE.forEach((sq, k) => {
   const label = el("label"), radio = el("input"), S = sq.grid[0].reduce((a, b) => a + b, 0);
