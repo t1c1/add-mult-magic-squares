@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Additive-multiplicative magic squares</title>
+<meta name="description" content="A pandiagonal additive-multiplicative magic square of order 7 and squares of order 5 that meet 23 of 24 conditions, checked line by line in the browser with exact integers.">
+<style>
+:root {
+  /* layout: one column of text at 66ch; each square sits beside the list of its lines, stacked on a phone */
+  --paper: #f6f8f9; --panel: #ffffff; --ink: #141a1d; --muted: #586469; --rule: #cdd6da;
+  --accent: #1d4fc0; --accent-soft: #dde6fb; --ok: #136c43; --bad: #b23c17; --bad-soft: #fbe4da;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0f1517; --panel: #161e21; --ink: #e7eceb; --muted: #97a4a8; --rule: #2c383d;
+    --accent: #8fb0ff; --accent-soft: #1c2b52; --ok: #62d195; --bad: #ff9270; --bad-soft: #47221a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f1517; --panel: #161e21; --ink: #e7eceb; --muted: #97a4a8; --rule: #2c383d;
+  --accent: #8fb0ff; --accent-soft: #1c2b52; --ok: #62d195; --bad: #ff9270; --bad-soft: #47221a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 var(--serif); }
+main { max-width: 68rem; margin: 0 auto; padding: 2.5rem clamp(16px, 4vw, 40px) 3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }
+h1, h2 { text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(1.75rem, 4.4vw, 2.5rem); font-weight: 700; }
+h2 { font-size: clamp(1.25rem, 2.6vw, 1.55rem); }
+p { margin: 0; max-width: 66ch; }
+a { color: var(--accent); text-underline-offset: 0.15em; }
+header, section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.nw { white-space: nowrap; }
+.byline { font: 0.9rem/1.5 var(--sans); color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; }
+.note { font-size: 0.95rem; color: var(--muted); }
+.square { display: grid; grid-template-columns: minmax(0, max-content) minmax(17rem, 1fr); gap: 1.5rem 2.25rem; align-items: start; }
+@media (max-width: 860px) { .square { grid-template-columns: minmax(0, 1fr); } }
+.board { display: grid; gap: 0.75rem; min-width: 0; }
+.scroll { overflow-x: auto; }
+table.grid { border-collapse: collapse; }
+.grid td { padding: 0; }
+.grid input { box-sizing: content-box; width: calc(var(--digits, 7) * 1ch); font: 600 clamp(0.7rem, 1.55vw, 0.95rem)/1 var(--mono); font-variant-numeric: tabular-nums;
+  text-align: right; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 0;
+  padding: 0.55rem 0.5rem; margin: 0 -1px -1px 0; display: block; }
+.grid input:focus-visible, button:focus-visible, .chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; position: relative; z-index: 2; }
+.grid input.on { background: var(--accent-soft); border-color: var(--accent); position: relative; z-index: 1; }
+.grid input.on.miss { background: var(--bad-soft); border-color: var(--bad); }
+.grid input[aria-invalid="true"] { color: var(--bad); text-decoration: underline wavy; }
+.ref { font: 0.86rem/1.6 var(--mono); color: var(--muted); max-width: none; overflow-wrap: anywhere; }
+.ref b { color: var(--ink); font-weight: 600; }
+.panel { display: grid; gap: 0.9rem; font-family: var(--sans); font-size: 0.92rem; min-width: 0; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 0.45rem; color: var(--muted); font: 0.82rem/1.4 var(--sans); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; font: 0.92rem/1.4 var(--sans); }
+.chips label { cursor: pointer; }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips span { display: block; padding: 0.32rem 0.7rem; border: 1px solid var(--rule); background: var(--panel); border-radius: 999px; }
+.chips input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chips span i { font-style: normal; font-weight: 700; margin-left: 0.35rem; }
+.chips .good i { color: var(--ok); } .chips .poor i { color: var(--bad); }
+.chips input:checked + span i { color: inherit; }
+ol.lines { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+ol.lines li { border-bottom: 1px solid var(--rule); }
+.line { width: 100%; display: grid; grid-template-columns: 1.2rem minmax(4.6rem, 0.7fr) minmax(8.2rem, 1fr) minmax(0, 1fr); gap: 0.6rem; align-items: baseline;
+  padding: 0.42rem 0.35rem; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.line:hover, .line.sel { background: var(--accent-soft); }
+.line .mark { font-weight: 700; color: var(--ok); }
+.line.bad .mark { color: var(--bad); }
+.line .num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.88rem; overflow-wrap: anywhere; }
+.line .off { color: var(--bad); }
+.verdict { border-left: 4px solid var(--ok); background: var(--panel); padding: 0.7rem 0.9rem; max-width: none; }
+.verdict.bad { border-left-color: var(--bad); }
+.tools { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; font: 0.86rem/1.4 var(--sans); color: var(--muted); }
+button.plain { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 0.3rem 0.75rem; cursor: pointer; }
+ul.results { margin: 0; padding-left: 1.2rem; max-width: 66ch; display: grid; gap: 0.5rem; }
+footer { border-top: 1px solid var(--rule); padding-top: 1.25rem; font: 0.86rem/1.6 var(--sans); color: var(--muted); display: grid; gap: 0.3rem; }
+sup { font-size: 0.72em; line-height: 0; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Additive-multiplicative magic squares</h1>
+  <p>An additive-multiplicative magic square has distinct entries and the same sum and the same product on every row, every column and both diagonals. It is pandiagonal if the broken diagonals have them too. This page checks the squares of the paper in your browser, with exact integers.</p>
+  <p class="byline"><span>Tom Ciszek, 26 December 2026</span><a href="https://github.com/t1c1/add-mult-magic-squares/blob/main/paper/note.pdf">The paper (PDF, 13 pages)</a><a href="https://github.com/t1c1/add-mult-magic-squares">Data and programs</a></p>
+</header>
+
+<section aria-labelledby="h-seven">
+  <h2 id="h-seven">A pandiagonal square of order 7</h2>
+  <p>The 49 entries are distinct positive integers. A direction has 7 parallel lines, and a square of order 7 has 8 directions. Five of them have one sum and one product on all their lines: the rows, the columns, both diagonals with their broken ones, and the direction <span class="nw">(1, 5)</span>. The paper proves that no square of order 7 with distinct entries has more than five.</p>
+  <div class="square" id="seven"></div>
+  <p class="note" id="seven-note">The square is 10285 times <span class="nw">M(U, V, W)</span> for three rational points on the elliptic curve <span class="nw">y<sup>2</sup> &minus; (2399/121) xy + (113400/1331) y</span> <span class="nw">= x<sup>3</sup> + (113400/1331) x<sup>2</sup></span>, which has a rational point of order 7. The construction gives infinitely many such squares. This is the smallest that was found.</p>
+</section>
+
+<section aria-labelledby="h-five">
+  <h2 id="h-five">Order 5: six squares that miss one condition</h2>
+  <p>At order 5 the same theorem allows three directions, and a pandiagonal square needs four. So no pandiagonal additive-multiplicative magic square of order 5 exists. Whether any additive-multiplicative magic square of order 5 exists with positive integers is open. A complete search finds none with all entries at most 1&#8239;200. In that range six primitive squares meet 23 of the 24 conditions, and four of them are new.</p>
+  <fieldset><legend>Square</legend><div class="chips" id="five-pick"></div></fieldset>
+  <div class="square" id="five"></div>
+</section>
+
+<section aria-labelledby="h-paper">
+  <h2 id="h-paper">In the paper</h2>
+  <ul class="results">
+    <li>On an affine plane of order n, an array in which <span class="nw">n &minus; 1</span> of the <span class="nw">n + 1</span> directions have one sum and one product on all their lines repeats an entry. The proof is one page.</li>
+    <li>Elliptic curves with a rational point of order 7 give infinitely many pandiagonal squares of order 7 with distinct positive integers, each with exactly five such directions.</li>
+    <li>The complete list of the 2&#8239;634 semi-magic squares of order 5 with entries at most 1&#8239;200. None is magic.</li>
+    <li>Answers to two questions from the note of J. Bellver-Arnau on elliptic squares of order 5, and a square of 25 distinct positive real numbers that meets all 24 conditions.</li>
+    <li>Horner's construction, extended to Howell designs, gives no square of order 5 or 6.</li>
+  </ul>
+</section>
+
+<footer>
+  <span>Every number on this page is computed in your browser from the entries shown. Nothing is sent anywhere.</span>
+  <span>Version 1.1. Corrections: <a href="https://github.com/t1c1/add-mult-magic-squares/issues">open an issue</a>.</span>
+</footer>
+</main>
+
+<script>
+"use strict";
+const SEVEN = [
+  [746640, 818125, 896954, 583440, 859950, 624750, 1361360],
+  [595595, 1234800, 571200, 972400, 959225, 678249, 879750],
+  [1106105, 867969, 701250, 1245335, 599760, 616000, 754800],
+  [684250, 553520, 720720, 937125, 1055054, 1244400, 696150],
+  [1239504, 1060800, 674050, 707625, 559130, 706860, 943250],
+  [631125, 752675, 1282820, 874944, 680000, 1063010, 606645],
+  [888000, 603330, 1044225, 570350, 1178100, 957950, 649264]];
+const FIVE = [
+  { who: "J. Ticozzelli, December 2026", grid: [[341, 221, 594, 399, 315], [209, 567, 385, 403, 306], [585, 434, 323, 297, 231], [357, 363, 351, 210, 589], [378, 285, 217, 561, 429]] },
+  { who: "L. Morgenstern, 2024", grid: [[117, 675, 357, 798, 575], [510, 665, 897, 135, 315], [621, 105, 630, 425, 741], [875, 663, 513, 345, 126], [399, 414, 125, 819, 765]] },
+  { who: "new", grid: [[495, 714, 682, 800, 840], [770, 720, 880, 510, 651], [850, 496, 700, 693, 792], [672, 726, 765, 868, 500], [744, 875, 504, 660, 748]] },
+  { who: "new", grid: [[627, 493, 924, 720, 756], [528, 945, 792, 646, 609], [952, 684, 696, 693, 495], [783, 726, 595, 504, 912], [630, 672, 513, 957, 748]] },
+  { who: "new", grid: [[455, 245, 1007, 605, 340], [209, 935, 500, 637, 371], [980, 689, 385, 323, 275], [425, 475, 539, 212, 1001], [583, 308, 221, 875, 665]] },
+  { who: "new", grid: [[170, 644, 1064, 320, 700], [380, 1024, 500, 161, 833], [920, 140, 392, 646, 800], [448, 665, 782, 875, 128], [980, 425, 160, 896, 437]] }];
+
+const group = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
+const gcd = (a, b) => { while (b) [a, b] = [b, a % b]; return a < 0n ? -a : a; };
+const range = (n) => Array.from({ length: n }, (_, i) => i);
+const POSITIVE = /^[1-9]\d{0,11}$/;               // an entry: a positive integer of at most 12 digits
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+function factorised(values) {                       // the product of small integers, as p^e . q^f ...
+  const exp = new Map();
+  for (let v of values) for (let p = 2; v > 1; p++) {
+    if (p * p > v) p = v;
+    while (v % p === 0) { v /= p; exp.set(p, (exp.get(p) || 0) + 1); }
+  }
+  return [...exp].sort((a, b) => a[0] - b[0]).map(([p, e]) => p + (e > 1 ? "<sup>" + e + "</sup>" : "")).join(" \u00b7 ");
+}
+
+function sevenGroups() {                            // the 8 directions of the plane of order 7, 7 lines each
+  const n = 7, dir = (c) => range(n).map((s) => range(n).map((i) => [i, (s + c * i) % n]));
+  const named = (lines, f) => lines.map((cells, s) => ({ name: f(s), cells }));
+  return [
+    { label: "Rows", lines: named(range(n).map((i) => range(n).map((j) => [i, j])), (s) => "row " + (s + 1)) },
+    { label: "Columns", lines: named(range(n).map((j) => range(n).map((i) => [i, j])), (s) => "column " + (s + 1)) },
+    { label: "Diagonals \u2198", lines: named(dir(1), (s) => (s === 0 ? "main diagonal" : "broken " + s)) },
+    { label: "Diagonals \u2199", lines: named(dir(6), (s) => (s === 6 ? "main diagonal" : "broken " + (s + 1))) },
+    ...[5, 2, 3, 4].map((c) => ({ label: "Direction (1, " + c + ")", lines: named(dir(c), (s) => "line " + (s + 1)) }))];
+}
+
+function fiveGroups() {                             // the 12 lines of a magic square of order 5
+  const n = 5;
+  return [{ label: "Lines", lines: [
+    ...range(n).map((i) => ({ name: "row " + (i + 1), cells: range(n).map((j) => [i, j]) })),
+    ...range(n).map((j) => ({ name: "column " + (j + 1), cells: range(n).map((i) => [i, j]) })),
+    { name: "main diagonal", cells: range(n).map((i) => [i, i]) },
+    { name: "anti-diagonal", cells: range(n).map((i) => [i, n - 1 - i]) }] }];
+}
+
+function mount(root, cfg) {
+  const n = cfg.grid.length, id = root.id;
+  const S = BigInt(cfg.grid[0].reduce((a, b) => a + b, 0));
+  const P = cfg.grid[0].reduce((a, b) => a * BigInt(b), 1n);
+  let current = 0, selected = cfg.select;
+  root.replaceChildren();
+
+  const board = el("div", "board"), scroll = el("div", "scroll"), table = el("table", "grid"), inputs = [];
+  table.style.setProperty("--digits", String(Math.max(...cfg.grid.flat())).length);
+  cfg.grid.forEach((row, i) => {
+    const tr = el("tr");
+    inputs.push(row.map((v, j) => {
+      const input = el("input");
+      Object.assign(input, { id: id + "-" + i + "-" + j, value: v, inputMode: "numeric", autocomplete: "off", spellcheck: false });
+      input.setAttribute("aria-label", "row " + (i + 1) + ", column " + (j + 1));
+      input.addEventListener("input", update);
+      tr.appendChild(el("td")).appendChild(input);
+      return input;
+    }));
+    table.appendChild(tr);
+  });
+  const ref = el("p", "ref");
+  ref.innerHTML = "<b>S</b> = " + group(S) + "<br><b>P</b> = " + factorised(cfg.grid[0]);
+  const tools = el("p", "tools"), reset = el("button", "plain", "Reset");
+  reset.type = "button";
+  reset.addEventListener("click", () => { inputs.forEach((r, i) => r.forEach((x, j) => { x.value = cfg.grid[i][j]; })); update(); });
+  tools.append(reset, el("span", "", "Change any entry to see which lines notice."));
+  scroll.appendChild(table);
+  board.append(scroll, ref, tools);
+  if (cfg.note) board.appendChild(cfg.note);
+
+  const panel = el("div", "panel"), chips = el("div", "chips"), list = el("ol", "lines"), verdict = el("p", "verdict");
+  if (cfg.groups.length > 1) {
+    const set = el("fieldset"); set.appendChild(el("legend", "", "Direction")); set.appendChild(chips); panel.appendChild(set);
+  }
+  panel.append(list, verdict);
+  root.append(board, panel);
+
+  const value = (i, j) => (POSITIVE.test(inputs[i][j].value.trim()) ? BigInt(inputs[i][j].value.trim()) : null);
+  function measure(line) {
+    const v = line.cells.map(([i, j]) => value(i, j));
+    if (v.includes(null)) return { sum: null, prod: null, okSum: false, okProd: false };
+    const sum = v.reduce((a, b) => a + b, 0n), prod = v.reduce((a, b) => a * b, 1n);
+    return { sum, prod, okSum: sum === S, okProd: prod === P };
+  }
+  function ratio(prod) {                             // a short ratio is worth showing, a long one is not
+    const g = gcd(prod, P), a = prod / g, b = P / g;
+    return a < 1000000n && b < 1000000n ? "product " + group(a) + "/" + group(b) + " of P" : "product is not P";
+  }
+
+  function update() {
+    const all = cfg.groups.map((g) => g.lines.map(measure));
+    inputs.flat().forEach((x) => x.setAttribute("aria-invalid", POSITIVE.test(x.value.trim()) ? "false" : "true"));
+    chips.replaceChildren(...cfg.groups.map((g, k) => {
+      const label = el("label"), radio = el("input"), good = all[k].every((m) => m.okSum && m.okProd);
+      const span = el("span", good ? "good" : "poor", g.label);
+      Object.assign(radio, { type: "radio", name: id + "-dir", id: id + "-dir-" + k, checked: k === current });
+      radio.addEventListener("change", () => { current = k; selected = null; update(); });
+      span.appendChild(el("i", "", good ? "\u2713" : "\u2717"));
+      label.append(radio, span);
+      return label;
+    }));
+    list.replaceChildren(...cfg.groups[current].lines.map((line, k) => {
+      const m = all[current][k], ok = m.okSum && m.okProd, li = el("li"), b = el("button", "line" + (ok ? "" : " bad") + (selected === k ? " sel" : ""));
+      b.type = "button";
+      const sum = el("span", "num" + (m.okSum ? "" : " off"), m.sum === null ? "not a number" : "sum " + group(m.sum) + (m.okSum ? "" : " (" + (m.sum > S ? "+" : "\u2212") + group(m.sum > S ? m.sum - S : S - m.sum) + ")"));
+      const prod = el("span", "num" + (m.okProd ? "" : " off"), m.prod === null ? "" : m.okProd ? "product P" : ratio(m.prod));
+      b.append(el("span", "mark", ok ? "\u2713" : "\u2717"), el("span", "", line.name), sum, prod);
+      const show = () => { selected = k; paint(all); list.querySelectorAll(".line").forEach((x, q) => x.classList.toggle("sel", q === k)); };
+      b.addEventListener("mouseenter", show); b.addEventListener("focus", show); b.addEventListener("click", show);
+      li.appendChild(b);
+      return li;
+    }));
+    paint(all);
+    const flat = inputs.flat().map((x) => x.value.trim());
+    const entries = !flat.every((v) => POSITIVE.test(v)) ? "An entry is not a positive integer. "
+      : new Set(flat).size === n * n ? "" : "The entries are not distinct. ";
+    verdict.textContent = cfg.verdict(all, entries);
+    verdict.className = "verdict" + (cfg.sound(all, entries) ? "" : " bad");
+  }
+  function paint(all) {
+    inputs.flat().forEach((x) => { x.className = ""; });
+    if (selected === null) return;
+    const m = all[current][selected];
+    cfg.groups[current].lines[selected].cells.forEach(([i, j]) => { inputs[i][j].className = "on" + (m.okSum && m.okProd ? "" : " miss"); });
+  }
+  if (cfg.groups[0].lines.length === n) {            // every cell lies on one line of a direction: point at a cell to see it
+    inputs.forEach((r, i) => r.forEach((x, j) => x.addEventListener("focus", () => {
+      selected = cfg.groups[current].lines.findIndex((l) => l.cells.some(([a, b]) => a === i && b === j));
+      update();
+    })));
+  }
+  update();
+}
+
+mount(document.getElementById("seven"), {
+  grid: SEVEN, groups: sevenGroups(), select: 0, note: document.getElementById("seven-note"),
+  sound: (all, entries) => !entries && all.slice(0, 4).flat().every((m) => m.okSum && m.okProd),
+  verdict(all, entries) {
+    const lines = all.slice(0, 4).flat(), good = lines.filter((m) => m.okSum && m.okProd).length;
+    const dirs = all.filter((g) => g.every((m) => m.okSum && m.okProd)).length;
+    return (entries || "49 distinct positive integers. ")
+      + (good === 28 ? "All 28 rows, columns and diagonals, broken ones included, have sum S and product P. " : good + " of the 28 rows, columns and diagonals have sum S and product P. ")
+      + dirs + " of the 8 directions have one sum and one product on all their lines.";
+  } });
+
+function showFive(k) {
+  mount(document.getElementById("five"), {
+    grid: FIVE[k].grid, groups: fiveGroups(), select: 11,
+    sound: (all, entries) => !entries && all[0].every((m) => m.okSum && m.okProd),
+    verdict(all, entries) {
+      const met = all[0].reduce((t, m) => t + m.okSum + m.okProd, 0);
+      return entries + met + " of the 24 conditions hold."
+        + (met === 23 ? " The rows, the columns and the main diagonal have sum S and product P. The anti-diagonal misses one of the two." : "");
+    } });
+}
+const pick = document.getElementById("five-pick");
+FIVE.forEach((sq, k) => {
+  const label = el("label"), radio = el("input"), S = sq.grid[0].reduce((a, b) => a + b, 0);
+  Object.assign(radio, { type: "radio", name: "five-square", id: "five-square-" + k, checked: k === 2 });
+  radio.addEventListener("change", () => showFive(k));
+  label.append(radio, el("span", "", "S = " + group(S) + ", " + sq.who));
+  pick.appendChild(label);
+});
+showFive(2);
+</script>
+</body>
+</html>
