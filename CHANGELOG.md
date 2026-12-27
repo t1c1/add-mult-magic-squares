@@ -1,6 +1,10 @@
 # Changes
 
-## Since version 1.1.1
+## Since version 1.1.2
+
+- On phones narrower than 380 pixels the page puts the product of a line under its sum, so the words no longer break.
+
+## Version 1.1.2, 27 December 2026
 
 - The page also checks the square of order 6 with 27 of the 28 conditions (`data/near_miss_squares.json`, 6.5).
 
