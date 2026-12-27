@@ -58,7 +58,8 @@ print(len(lines), "lines, sum", sum(lines[0]), "product", prod(lines[0]))
 ```
 
 The page <https://t1c1.github.io/add-mult-magic-squares/> does the same check in the browser, line by line, for
-this square and for the squares of order 5 below. Its source is [`docs/index.html`](docs/index.html).
+this square, for the squares of order 5 below and for a square of order 6 that meets 27 of the 28 conditions. Its
+source is [`docs/index.html`](docs/index.html).
 
 ## Results
 
@@ -175,6 +176,9 @@ full responsibility for its content.
   url    = {https://github.com/t1c1/add-mult-magic-squares}
 }
 ```
+
+An archived copy of this repository is held by
+[Software Heritage](https://archive.softwareheritage.org/browse/origin/directory/?origin_url=https://github.com/t1c1/add-mult-magic-squares).
 
 ## Licence and credit
 
